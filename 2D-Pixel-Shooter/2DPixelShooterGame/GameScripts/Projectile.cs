@@ -112,7 +112,7 @@ namespace _2DPixelShooterGame.GameScripts
                     return "Unknow";
             }
         }
-        //Public Variable
+        //getters
         public Rectangle GetHitBox()
         {
             if (!isDispose)
@@ -168,11 +168,6 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 ProjectileMove();
             }
-            //if (VictoryScreen.Instance.isOpenning())
-            //{
-            //    isDispose = true;
-            //    ClearData();
-            //}
         }
         private void ProjectileMove()
         {

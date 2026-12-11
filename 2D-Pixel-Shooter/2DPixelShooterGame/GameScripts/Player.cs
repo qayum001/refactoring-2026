@@ -54,8 +54,7 @@ namespace _2DPixelShooterGame.GameScripts
             instance.Weapon_Name = DatabaseController.Instance.GetWeaponName(instance.Weapon_ID);
             instance.SetUpPlayer();
         }
-
-        //Set Up Player
+        
         private void SetUpPlayer()
         {
             InitPlayerData();
@@ -298,7 +297,7 @@ namespace _2DPixelShooterGame.GameScripts
                 return new Rectangle(playerXY.X, playerXY.Y - currentImage.Height / 2, currentImage.Width, 5);
             }
         }
-        //Public Variables
+        //getters
         public int GetDirectNum() { return directNum; }
         public Rectangle GetHitBox()
         {
@@ -396,7 +395,7 @@ namespace _2DPixelShooterGame.GameScripts
             //playerImages.Clear();
         }
 
-        //Updating
+
         private void UpdateImageAnimator()
         {
             if (!isDead)
