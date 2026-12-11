@@ -1,0 +1,46 @@
+# Applies to every project in this repository.
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+
+# IDE and user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.DotSettings.user
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+
+# Local databases created at runtime (games recreate them from their SQL scripts)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.mdf
+*.ldf
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
