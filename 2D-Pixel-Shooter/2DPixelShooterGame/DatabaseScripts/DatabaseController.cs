@@ -12,7 +12,7 @@ namespace _2DPixelShooterGame.DatabaseScripts
         private DatabaseController() { }
         private static DatabaseController instance;
         private static readonly object _lock = new object();
-        public SQLiteConnection sqlConnection;
+        private SQLiteConnection sqlConnection;
         private SQLiteDataAdapter sqlDataAdapter;
         public DataSet DataSet;
         public static DatabaseController Instance
@@ -35,6 +35,12 @@ namespace _2DPixelShooterGame.DatabaseScripts
             }
             private set { instance = value; }
         }
+
+        public bool HasConnection()
+        {
+            return Instance.sqlConnection == null;
+        }
+        
         public void GetAllTablesData()
         {
             sqlDataAdapter = new SQLiteDataAdapter();

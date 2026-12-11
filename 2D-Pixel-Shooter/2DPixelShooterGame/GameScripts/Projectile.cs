@@ -128,7 +128,7 @@ namespace _2DPixelShooterGame.GameScripts
         //Behaviours
         private void DetectCollision()
         {
-            foreach (var m in GameManager.Instance.mobWave.mobs)
+            foreach (var m in GameManager.Instance.mobWave.Mobs)
             {
                 if (GetHitBox().IntersectsWith(m.GetHitBox()) && !isHitMob && !m.IsMobDead())
                 {

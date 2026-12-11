@@ -91,7 +91,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void LoadPlay_MouseDown(object sender, EventArgs e)
         {
-            if (DatabaseController.Instance.sqlConnection == null)
+            if (DatabaseController.Instance.HasConnection())
             {
                 if (!DatabaseConfiguration.Instance.isSetUp)
                     DatabaseConfiguration.Instance.SetUp();
@@ -104,7 +104,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void PlayNew_MouseDown(object sender, EventArgs e)
         {
-            if (DatabaseController.Instance.sqlConnection == null)
+            if (DatabaseController.Instance.HasConnection())
             {
                 if (!DatabaseConfiguration.Instance.isSetUp)
                     DatabaseConfiguration.Instance.SetUp();

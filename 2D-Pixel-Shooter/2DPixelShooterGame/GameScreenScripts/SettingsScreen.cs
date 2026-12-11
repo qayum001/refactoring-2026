@@ -21,7 +21,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private Label Hard;
         private PictureBox Exit;
 
-        public int GameMode = 1;
+        public int GameMode { get; private set; } = 1;
         public bool isSetUp = false;
         public static SettingsScreen Instance
         {

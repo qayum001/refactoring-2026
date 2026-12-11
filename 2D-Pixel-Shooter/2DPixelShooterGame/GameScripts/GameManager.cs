@@ -82,11 +82,11 @@ namespace _2DPixelShooterGame.GameScripts
             Player.InitInstance(Player_ID);
             SetSpawner();
         }
-        public void SetSpawner()
+        private void SetSpawner()
         {
             GameUI.Instance.gameTimer.Elapsed += Spawner_Update;
         }
-        public void CreateMob()
+        private void CreateMob()
         {
             if (!P.IsPlayerDead())
             {
@@ -97,13 +97,13 @@ namespace _2DPixelShooterGame.GameScripts
                 }
                 else if (!mobWave.isCleared)
                 {
-                    if (mobWave.mobs.Count == 0 && Stage < 10)
+                    if (mobWave.Mobs.Count == 0 && Stage < 10)
                     {
                         Stage++;
                         mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                         DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
                     }
-                    else if (mobWave.mobs.Count == 0 && Stage == 10)
+                    else if (mobWave.Mobs.Count == 0 && Stage == 10)
                     {
                         DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
                         Stage++;
@@ -115,13 +115,13 @@ namespace _2DPixelShooterGame.GameScripts
                 {
                     mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                     mobWave.isCleared = false;
-                    if (mobWave.mobs.Count == 0 && Stage < 10)
+                    if (mobWave.Mobs.Count == 0 && Stage < 10)
                     {
                         Stage++;
                         mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                         DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
                     }
-                    else if (mobWave.mobs.Count == 0 && Stage == 10)
+                    else if (mobWave.Mobs.Count == 0 && Stage == 10)
                     {
                         DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
                         Stage++;

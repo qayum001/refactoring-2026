@@ -10,7 +10,10 @@ namespace _2DPixelShooterGame.GameScripts
 {
     public class MobWave
     {
-        public List<Mob> mobs = new List<Mob>();
+        private readonly List<Mob> mobs = new ();
+        
+        public IReadOnlyList<Mob> Mobs => mobs.AsReadOnly();
+        
         private Random rdn = new Random();
         public bool isCleared = false;
         public MobWave()
