@@ -121,7 +121,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             BackgroundModal.Hide();
             FailModal.Hide();
         }
-        public bool isOpenning()
+        public bool isOpen()
         {
             if (BackgroundModal.Visible && FailModal.Visible)
                 return true;

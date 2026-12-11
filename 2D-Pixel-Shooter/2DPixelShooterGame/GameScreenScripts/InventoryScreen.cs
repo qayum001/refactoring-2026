@@ -148,7 +148,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
                                     item_Quantity_Label.Text = (int.Parse(item_Quantity_Label.Text) - 1).ToString();
                                     break;
                                 case "I03":
-                                    GameManager.Instance.P.GainTemporarySpeed();
+                                    GameManager.Instance.P.GainTemporarySpeedBoost();
                                     item_Quantity_Label.Text = (int.Parse(item_Quantity_Label.Text) - 1).ToString();
                                     break;
                                 case "I04":

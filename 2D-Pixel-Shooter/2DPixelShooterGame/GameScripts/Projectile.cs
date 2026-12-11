@@ -139,7 +139,7 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     isHitMob = true;
                     var dmg = -GameManager.Instance.P.GetWeaponDamage();
-                    m.GetDamage(dmg);
+                    m.DealDamage(dmg);
                 }
             }
             if (shooterObject?.GetType().ToString() != "Player")

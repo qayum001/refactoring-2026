@@ -102,7 +102,7 @@ namespace _2DPixelShooterGame.GameScripts
                 if (GetHitBox().IntersectsWith(GameManager.Instance.P.GetHitBox()))
                 {
                     var dmg = -GameManager.Instance.P.GetWeaponDamage();
-                    GetDamage(dmg);
+                    DealDamage(dmg);
                 }
             }
         }
@@ -294,7 +294,7 @@ namespace _2DPixelShooterGame.GameScripts
                 }
             }
         }
-        public void GetDamage(int damage)
+        public void DealDamage(int damage)
         {
             if (!isDead && !isHPZero)
             {

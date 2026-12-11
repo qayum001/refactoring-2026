@@ -337,7 +337,7 @@ namespace _2DPixelShooterGame.GameScripts
             }
         }
         //Behaviours
-        public void GainTemporarySpeed()
+        public void GainTemporarySpeedBoost()
         {
             Speed++;
         }
@@ -377,7 +377,7 @@ namespace _2DPixelShooterGame.GameScripts
                             ClearData();
                             GameUI.Instance.gameTimer.Stop();
                             GameManager.Instance.mobWave.ClearMobs();
-                            if (!FailScreen.Instance.isOpenning())
+                            if (!FailScreen.Instance.isOpen())
                             {
                                 FailScreen.Instance.DoOpen();
                             }
