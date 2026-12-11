@@ -20,7 +20,7 @@ namespace _2DPixelShooterGame.GameScripts
         private bool isDispose = false;
         private bool isHitMob = false;
         private bool isHitPlayer = false;
-
+        private readonly int damageAmount = 10;
         private Image currentImage;
         private Dictionary<string, Image> projectileImages = AssetsLoader.Instance.GOProjectile;
 
@@ -153,9 +153,9 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     isHitPlayer = true;
                     var PID = GameManager.Instance.P.GetPlayerID();
-                    if (GameManager.Instance.P.GetHP() >= 10)
+                    if (GameManager.Instance.P.GetHP() >= damageAmount)
                     {
-                        DatabaseController.Instance.UpdatePlayerHP(PID, -10);
+                        DatabaseController.Instance.UpdatePlayerHP(PID, -damageAmount);
                     }
                     else
                     {

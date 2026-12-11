@@ -91,7 +91,7 @@ namespace _2DPixelShooterGame.GameScripts
             var hpImg = AssetsLoader.Instance.UIPanels["HPPanel"];
             var ammoImg = AssetsLoader.Instance.UIPanels["AmmoPanel"];
             var moneyImg = AssetsLoader.Instance.UIPanels["MoneyPanel"];
-            var stagePanel = AssetsLoader.Instance.UIIconStages[GameManager.Instance.Stage <= 10 ? GameManager.Instance.Stage.ToString() : "10"];
+            var stagePanel = AssetsLoader.Instance.UIIconStages[GameManager.Instance.Stage <= GameManager.Instance.FinalStage ? GameManager.Instance.Stage.ToString() : "10"];
             e.Graphics.DrawImage(hpImg, 10, 10, hpImg.Width, hpImg.Height);
             e.Graphics.DrawString(GameManager.Instance.P.GetHP() > 0 ? GameManager.Instance.P.GetHP().ToString() : "0", font, new SolidBrush(Color.DarkRed), 65, 17);
             e.Graphics.DrawImage(moneyImg, 10 * 2 + hpImg.Width, 10, moneyImg.Width, moneyImg.Height);

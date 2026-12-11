@@ -47,7 +47,7 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 mobs.Add(new NormalMob("Zombie", rdn.Next(0, 800), rdn.Next(100, 500), 20 + Stage, gamemode, gamemode, rdn.Next(10, 21)));
             }
-            if (Stage == 10)
+            if (Stage == GameManager.Instance.FinalStage)
             {
                 mobs.Add(new EliteMob("WizardSkeleton", rdn.Next(0, 800), rdn.Next(100, 500), 500, gamemode, 1 + gamemode, rdn.Next(50, 100)));
             }

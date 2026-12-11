@@ -24,7 +24,9 @@ namespace _2DPixelShooterGame.GameScripts
         public int Difficulty;
         public char isVictory;
         public int Attempt;
-
+        
+        public int FinalStage { get; } = 10;
+        
         public Player P;
         public MobWave mobWave;
         public static GameManager Instance
@@ -97,13 +99,13 @@ namespace _2DPixelShooterGame.GameScripts
                 }
                 else if (!mobWave.isCleared)
                 {
-                    if (mobWave.Mobs.Count == 0 && Stage < 10)
+                    if (mobWave.Mobs.Count == 0 && Stage < FinalStage)
                     {
                         Stage++;
                         mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                         DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
                     }
-                    else if (mobWave.Mobs.Count == 0 && Stage == 10)
+                    else if (mobWave.Mobs.Count == 0 && Stage == FinalStage)
                     {
                         DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
                         Stage++;
@@ -115,13 +117,13 @@ namespace _2DPixelShooterGame.GameScripts
                 {
                     mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                     mobWave.isCleared = false;
-                    if (mobWave.Mobs.Count == 0 && Stage < 10)
+                    if (mobWave.Mobs.Count == 0 && Stage < FinalStage)
                     {
                         Stage++;
                         mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
                         DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
                     }
-                    else if (mobWave.Mobs.Count == 0 && Stage == 10)
+                    else if (mobWave.Mobs.Count == 0 && Stage == FinalStage)
                     {
                         DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
                         Stage++;
