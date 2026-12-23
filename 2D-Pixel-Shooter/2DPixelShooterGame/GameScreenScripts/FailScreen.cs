@@ -108,7 +108,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         {
             DoClose();
             GameUI.Instance.DoClose();
-            GameManager.Instance.P.ClearData();
+            GameManager.P.ClearData();
             WelcomeScreen.Instance.DoOpen();
         }
         public void DoOpen()

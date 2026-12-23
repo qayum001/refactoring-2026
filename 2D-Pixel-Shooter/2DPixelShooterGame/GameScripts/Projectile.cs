@@ -138,13 +138,13 @@ namespace _2DPixelShooterGame.GameScripts
                         ClearData();
                     }
                     isHitMob = true;
-                    var dmg = -GameManager.Instance.P.GetWeaponDamage();
+                    var dmg = -GameManager.P.GetWeaponDamage();
                     m.DealDamage(dmg);
                 }
             }
             if (shooterObject?.GetType().ToString() != "Player")
             {
-                if (GetHitBox().IntersectsWith(GameManager.Instance.P.GetHitBox()) && !GameManager.Instance.P.IsPlayerDead() && !isHitPlayer)
+                if (GetHitBox().IntersectsWith(GameManager.P.GetHitBox()) && !GameManager.P.IsPlayerDead() && !isHitPlayer)
                 {
                     if (!isDispose)
                     {
@@ -152,16 +152,16 @@ namespace _2DPixelShooterGame.GameScripts
                         ClearData();
                     }
                     isHitPlayer = true;
-                    var PID = GameManager.Instance.P.GetPlayerID();
-                    if (GameManager.Instance.P.GetHP() >= damageAmount)
+                    var PID = GameManager.P.GetPlayerID();
+                    if (GameManager.P.GetHP() >= damageAmount)
                     {
                         DatabaseController.Instance.UpdatePlayerHP(PID, -damageAmount);
                     }
                     else
                     {
-                        DatabaseController.Instance.UpdatePlayerHP(PID, -GameManager.Instance.P.GetHP());
+                        DatabaseController.Instance.UpdatePlayerHP(PID, -GameManager.P.GetHP());
                     }
-                    GameManager.Instance.P.UpdatePlayerStats();
+                    GameManager.P.UpdatePlayerStats();
                 }
             }
             if (!isHitPlayer && !isHitMob)

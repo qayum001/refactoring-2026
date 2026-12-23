@@ -106,8 +106,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetUpgradeWeaponUI()
         {
-            var wName = GameManager.Instance.P.GetWeaponName();
-            var wID = GameManager.Instance.P.GetWeaponID();
+            var wName = GameManager.P.GetWeaponName();
+            var wID = GameManager.P.GetWeaponID();
 
             var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
             var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
@@ -188,14 +188,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
         {
             if (!nextWeaponName.Equals("-"))
             {
-                if (GameManager.Instance.P.GetGold() >= int.Parse(priceToUpgrade))
+                if (GameManager.P.GetGold() >= int.Parse(priceToUpgrade))
                 {
-                    var PID = GameManager.Instance.P.GetPlayerID();
+                    var PID = GameManager.P.GetPlayerID();
                     var currentWID = DatabaseController.Instance.GetCurrentWeaponID(PID);
                     DatabaseController.Instance.UpdatePlayerGold(PID, -int.Parse(priceToUpgrade));
                     DatabaseController.Instance.UpdateOwnData(PID, DatabaseController.Instance.GetNextWeaponID(currentWID));
-                    GameManager.Instance.P.UpdatePlayerWeapon();
-                    GameManager.Instance.P.UpdatePlayerStats();
+                    GameManager.P.UpdatePlayerWeapon();
+                    GameManager.P.UpdatePlayerStats();
                     UpdateUI();
                 }
                 else
@@ -211,8 +211,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         //Updating
         public void UpdateUI()
         {
-            var cWID = GameManager.Instance.P.GetWeaponID();
-            var cWName = GameManager.Instance.P.GetWeaponName();
+            var cWID = GameManager.P.GetWeaponID();
+            var cWName = GameManager.P.GetWeaponName();
             var nWID = DatabaseController.Instance.GetNextWeaponID(cWID);
             var nWname = DatabaseController.Instance.GetWeaponName(nWID);
             currWeaponName = cWName;

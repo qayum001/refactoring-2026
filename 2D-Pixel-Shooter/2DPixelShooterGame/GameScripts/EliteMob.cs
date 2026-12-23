@@ -46,19 +46,19 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public override void DetectPlayer()
         {
-            if (AttackRangeY().IntersectsWith(GameManager.Instance.P.GetHitBox()))
+            if (AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()))
             {
                 if (directNum != 0 || directNum != 1)
                 {
-                    directNum = Position.Y > GameManager.Instance.P.GetCoordination().Y ? 1 : 0;
+                    directNum = Position.Y > GameManager.P.GetCoordination().Y ? 1 : 0;
                 }
                 isAttacking = true;
             }
-            else if (AttackRangeX().IntersectsWith(GameManager.Instance.P.GetHitBox()))
+            else if (AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()))
             {
                 if (directNum != 2 || directNum != 3)
                 {
-                    directNum = Position.X > GameManager.Instance.P.GetCoordination().X ? 3 : 2;
+                    directNum = Position.X > GameManager.P.GetCoordination().X ? 3 : 2;
                 }
                 isAttacking = true;
             }
@@ -71,9 +71,9 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (!isAttacking)
             {
-                if (!DodgeBox().IntersectsWith(GameManager.Instance.P.GetHitBox()))
+                if (!DodgeBox().IntersectsWith(GameManager.P.GetHitBox()))
                 {
-                    if (!AttackRangeX().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().Y > Position.Y)
+                    if (!AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y > Position.Y)
                     {
                         directNum = 0;
                         Position.Y += speed;
@@ -82,7 +82,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goLeft = false;
                         goRight = false;
                     }
-                    if (!AttackRangeY().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().X > Position.X)
+                    if (!AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X > Position.X)
                     {
                         directNum = 2;
                         Position.X += speed;
@@ -91,7 +91,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goDown = false;
                         goUp = false;
                     }
-                    if (!AttackRangeX().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().Y < Position.Y)
+                    if (!AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y < Position.Y)
                     {
                         directNum = 1;
                         Position.Y -= speed;
@@ -100,7 +100,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goLeft = false;
                         goRight = false;
                     }
-                    if (!AttackRangeY().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().X < Position.X)
+                    if (!AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X < Position.X)
                     {
                         directNum = 3;
                         Position.X -= speed;
@@ -110,7 +110,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goUp = false;
                     }
                 }
-                if (DodgeBox().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().Y < Position.Y)
+                if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y < Position.Y)
                 {
                     Position.Y += speed;
                     directNum = 0;
@@ -119,7 +119,7 @@ namespace _2DPixelShooterGame.GameScripts
                     goLeft = false;
                     goRight = false;
                 }
-                if (DodgeBox().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().Y > Position.Y)
+                if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y > Position.Y)
                 {
                     Position.Y -= speed;
                     directNum = 1;
@@ -130,7 +130,7 @@ namespace _2DPixelShooterGame.GameScripts
                 }
 
 
-                if (DodgeBox().IntersectsWith(GameManager.Instance.P.GetHitBox()) && GameManager.Instance.P.GetCoordination().X < Position.X)
+                if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X < Position.X)
                 {
                     Position.X += speed;
                     directNum = 2;

@@ -93,11 +93,11 @@ namespace _2DPixelShooterGame.GameScripts
             var moneyImg = AssetsLoader.Instance.UIPanels["MoneyPanel"];
             var stagePanel = AssetsLoader.Instance.UIIconStages[GameManager.Instance.Stage <= GameManager.Instance.FinalStage ? GameManager.Instance.Stage.ToString() : "10"];
             e.Graphics.DrawImage(hpImg, 10, 10, hpImg.Width, hpImg.Height);
-            e.Graphics.DrawString(GameManager.Instance.P.GetHP() > 0 ? GameManager.Instance.P.GetHP().ToString() : "0", font, new SolidBrush(Color.DarkRed), 65, 17);
+            e.Graphics.DrawString(GameManager.P.GetHP() > 0 ? GameManager.P.GetHP().ToString() : "0", font, new SolidBrush(Color.DarkRed), 65, 17);
             e.Graphics.DrawImage(moneyImg, 10 * 2 + hpImg.Width, 10, moneyImg.Width, moneyImg.Height);
-            e.Graphics.DrawString(GameManager.Instance.P.GetGold().ToString(), font, new SolidBrush(Color.LightGoldenrodYellow), 65 + hpImg.Width, 17);
+            e.Graphics.DrawString(GameManager.P.GetGold().ToString(), font, new SolidBrush(Color.LightGoldenrodYellow), 65 + hpImg.Width, 17);
             e.Graphics.DrawImage(ammoImg, 10 * 3 + hpImg.Width * 2, 10, ammoImg.Width, ammoImg.Height);
-            e.Graphics.DrawString(GameManager.Instance.P.GetAmmo().ToString(), font, new SolidBrush(Color.LightGoldenrodYellow), 80 + hpImg.Width * 2, 17);
+            e.Graphics.DrawString(GameManager.P.GetAmmo().ToString(), font, new SolidBrush(Color.LightGoldenrodYellow), 80 + hpImg.Width * 2, 17);
             e.Graphics.DrawImage(stagePanel, 1024 - 100, 10, stagePanel.Width, stagePanel.Height);
         }
 

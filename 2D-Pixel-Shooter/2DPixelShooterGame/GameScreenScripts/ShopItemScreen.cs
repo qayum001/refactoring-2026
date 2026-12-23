@@ -108,13 +108,13 @@ namespace _2DPixelShooterGame.GameScreenScripts
                 buyBTN.Location = new Point(520, 17 + padding * i);
                 buyBTN.Click += (object sender, EventArgs e) =>
                 {
-                    var PID = GameManager.Instance.P.GetPlayerID();
+                    var PID = GameManager.P.GetPlayerID();
                     if (quantity.Value > 0)
                     {
-                        if (GameManager.Instance.P.GetGold() - int.Parse(price.Text) >= 0)
+                        if (GameManager.P.GetGold() - int.Parse(price.Text) >= 0)
                         {
                             DatabaseController.Instance.UpdatePlayerGold(PID, -int.Parse(price.Text));
-                            GameManager.Instance.P.UpdatePlayerStats();
+                            GameManager.P.UpdatePlayerStats();
                             DatabaseController.Instance.UpdateInventory(PID, item_Pic.Name, (int)quantity.Value);
                             MessageBox.Show("You bought " + quantity.Value.ToString() + " " + item_Pic.Name);
                             InventoryScreen.Instance.UpdateUI();

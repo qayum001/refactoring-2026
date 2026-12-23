@@ -46,7 +46,7 @@ namespace _2DPixelShooterGame.GameScripts
         public static void InitInstance(string PID)
         {
             instance = new Player();
-            GameManager.Instance.P = instance;
+            GameManager.Instance.SetPlayer(instance);
             instance.Player_ID = PID;
             instance.Weapon_ID = DatabaseController.Instance.GetCurrentWeaponID(instance.Player_ID);
             instance.Weapon_Name = DatabaseController.Instance.GetWeaponName(instance.Weapon_ID);

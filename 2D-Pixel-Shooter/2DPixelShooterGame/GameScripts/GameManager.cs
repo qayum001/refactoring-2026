@@ -3,6 +3,7 @@ using _2DPixelShooterGame.GameScreenScripts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Timers;
@@ -15,7 +16,6 @@ namespace _2DPixelShooterGame.GameScripts
         private static GameManager instance;
         private static readonly object _lock = new object();
 
-
         public string Player_ID;
         public string Map_ID;
 
@@ -27,27 +27,41 @@ namespace _2DPixelShooterGame.GameScripts
         
         public int FinalStage { get; } = 10;
         
-        public Player P;
+        private Player _player;
+        
+        public static Player P
+        {
+            get
+            {
+                CreateInstanceIfNone();
+                return Instance._player;
+            }
+        }
+
         public MobWave mobWave;
         public static GameManager Instance
         {
             get
             {
-                if (instance == null)
-                {
-                    lock (_lock)
-                    {
-                        if (instance == null)
-                        {
-                            instance = new GameManager();
-                        }
-                    }
-                }
+                CreateInstanceIfNone();
                 return instance;
             }
             private set { instance = value; }
         }
 
+        private static void CreateInstanceIfNone()
+        {
+            if (instance != null) return;
+            lock (_lock)
+            {
+                instance ??= new GameManager();
+            }
+        }
+
+        public void SetPlayer(Player player)
+        {
+            _player = player;
+        }
         public void StartNewGame(string PID)
         {
             this.Player_ID = PID;

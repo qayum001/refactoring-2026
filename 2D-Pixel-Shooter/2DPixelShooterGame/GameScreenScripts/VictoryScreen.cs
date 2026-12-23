@@ -87,9 +87,9 @@ namespace _2DPixelShooterGame.GameScreenScripts
             StarPic.BackgroundImageLayout = ImageLayout.Stretch;
 
             Content_Label = CustomControls.Instance.CustomLabel(
-                "Congratulation player: " + GameManager.Instance.P.GetPlayerName() + "\n" +
+                "Congratulation player: " + GameManager.P.GetPlayerName() + "\n" +
                 "Map: " + GameManager.Instance.Map_Name + "\n" +
-                "Start Time: \n" + GameManager.Instance.P.GetPlayerCreatedAt() + "\n" +
+                "Start Time: \n" + GameManager.P.GetPlayerCreatedAt() + "\n" +
                 "Finish Time: \n" + DateTime.Now.ToString(),
                 new Point(80, 158),
                 Color.White,
@@ -110,16 +110,16 @@ namespace _2DPixelShooterGame.GameScreenScripts
         {
             DoClose();
             GameUI.Instance.DoClose();
-            GameManager.Instance.P.ClearData();
+            GameManager.P.ClearData();
             WelcomeScreen.Instance.DoOpen();
         }
 
 
         public void UpdateUI()
         {
-            Content_Label.Text = "Congratulation player: " + GameManager.Instance.P.GetPlayerName() + "\n" +
+            Content_Label.Text = "Congratulation player: " + GameManager.P.GetPlayerName() + "\n" +
                 "Map: " + GameManager.Instance.Map_Name + "\n" +
-                "Start Time: \n" + "\t\t\t" + GameManager.Instance.P.GetPlayerCreatedAt() + "\n" +
+                "Start Time: \n" + "\t\t\t" + GameManager.P.GetPlayerCreatedAt() + "\n" +
                 "Finish Time: \n" + "\t\t\t" + DateTime.Now.ToString();
             VictoryModal.Invalidate();
         }

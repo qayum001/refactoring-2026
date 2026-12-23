@@ -92,11 +92,11 @@ namespace _2DPixelShooterGame.GameScripts
         }
         private void Mob_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.A && GameManager.Instance.P.GetWeaponName().Equals("Knife"))
+            if (e.KeyCode == Keys.A && GameManager.P.GetWeaponName().Equals("Knife"))
             {
-                if (GetHitBox().IntersectsWith(GameManager.Instance.P.GetHitBox()))
+                if (GetHitBox().IntersectsWith(GameManager.P.GetHitBox()))
                 {
-                    var dmg = -GameManager.Instance.P.GetWeaponDamage();
+                    var dmg = -GameManager.P.GetWeaponDamage();
                     DealDamage(dmg);
                 }
             }
@@ -208,8 +208,8 @@ namespace _2DPixelShooterGame.GameScripts
                         if (countToDelay > 2)
                         {
                             isDead = true;
-                            DatabaseController.Instance.UpdatePlayerGold(GameManager.Instance.P.GetPlayerID(), goldBonus);
-                            GameManager.Instance.P.UpdatePlayerStats();
+                            DatabaseController.Instance.UpdatePlayerGold(GameManager.P.GetPlayerID(), goldBonus);
+                            GameManager.P.UpdatePlayerStats();
                             countToDelay = 0;
                         }
                     }
@@ -220,7 +220,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (!isDead && !isZeroHp)
             {
-                if (GetHitBox().IntersectsWith(GameManager.Instance.P.GetHitBox()))
+                if (GetHitBox().IntersectsWith(GameManager.P.GetHitBox()))
                 {
                     isAttacking = true;
                 }
@@ -236,7 +236,7 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 if (!isAttacking)
                 {
-                    if (Position.X - currentImage.Width / 3 > GameManager.Instance.P.GetCoordination().X)
+                    if (Position.X - currentImage.Width / 3 > GameManager.P.GetCoordination().X)
                     {
                         Position.X -= speed;
                         goLeft = true;
@@ -244,7 +244,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goDown = false;
                         goUp = false;
                     }
-                    if (Position.X + currentImage.Width / 3 < GameManager.Instance.P.GetCoordination().X)
+                    if (Position.X + currentImage.Width / 3 < GameManager.P.GetCoordination().X)
                     {
                         Position.X += speed;
                         goRight = true;
@@ -252,7 +252,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goDown = false;
                         goUp = false;
                     }
-                    if (Position.Y + currentImage.Height / 3 < GameManager.Instance.P.GetCoordination().Y)
+                    if (Position.Y + currentImage.Height / 3 < GameManager.P.GetCoordination().Y)
                     {
                         Position.Y += speed;
                         goDown = true;
@@ -260,7 +260,7 @@ namespace _2DPixelShooterGame.GameScripts
                         goLeft = false;
                         goRight = false;
                     }
-                    if (Position.Y - currentImage.Height / 3 > GameManager.Instance.P.GetCoordination().Y)
+                    if (Position.Y - currentImage.Height / 3 > GameManager.P.GetCoordination().Y)
                     {
                         Position.Y -= speed;
                         goUp = true;
@@ -282,8 +282,8 @@ namespace _2DPixelShooterGame.GameScripts
                     if (countToDelay >= delayThreshold)
                     {
                         MobAttack();
-                        DatabaseController.Instance.UpdatePlayerHP(GameManager.Instance.P.GetPlayerID(), -Strength);
-                        GameManager.Instance.P.UpdatePlayerStats();
+                        DatabaseController.Instance.UpdatePlayerHP(GameManager.P.GetPlayerID(), -Strength);
+                        GameManager.P.UpdatePlayerStats();
                         countToDelay = 0;
                     }
                 }
@@ -315,7 +315,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (!isDead)
             {
-                if (!GameManager.Instance.P.IsPlayerDead())
+                if (!GameManager.P.IsPlayerDead())
                 {
                     ImageAnimator.UpdateFrames(currentImage);
                 }
@@ -323,7 +323,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public virtual void UpdateMobCoordination()
         {
-            if (GameManager.Instance.P.IsPlayerDead())
+            if (GameManager.P.IsPlayerDead())
             {
                 return;
             }
