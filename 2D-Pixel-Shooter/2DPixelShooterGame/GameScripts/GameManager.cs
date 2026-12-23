@@ -90,48 +90,44 @@ namespace _2DPixelShooterGame.GameScripts
         }
         private void CreateMob()
         {
-            if (!P.IsPlayerDead())
+            if (P.IsPlayerDead())
+                return;
+            
+            if (mobWave == null)
             {
-                if (mobWave == null)
-                {
-                    mobWave = new MobWave();
-                    mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
-                }
-                else if (!mobWave.isCleared)
-                {
-                    if (mobWave.Mobs.Count == 0 && Stage < FinalStage)
-                    {
-                        Stage++;
-                        mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
-                        DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
-                    }
-                    else if (mobWave.Mobs.Count == 0 && Stage == FinalStage)
-                    {
-                        DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
-                        Stage++;
-                        if (!VictoryScreen.Instance.isOpenning())
-                            VictoryScreen.Instance.DoOpen();
-                    }
-                }
-                else if (mobWave.isCleared)
-                {
-                    mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
-                    mobWave.isCleared = false;
-                    if (mobWave.Mobs.Count == 0 && Stage < FinalStage)
-                    {
-                        Stage++;
-                        mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
-                        DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
-                    }
-                    else if (mobWave.Mobs.Count == 0 && Stage == FinalStage)
-                    {
-                        DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
-                        Stage++;
-                        if (!VictoryScreen.Instance.isOpenning())
-                            VictoryScreen.Instance.DoOpen();
-                    }
-                }
+                mobWave = new MobWave();
+                mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
             }
+            
+            if (mobWave.isCleared)
+            {
+                mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
+                mobWave.isCleared = false;
+            }
+            
+            if (mobWave.Mobs.Count == 0 && Stage < FinalStage)
+            {
+                MoveToTheNextStage();
+            }
+            else if (mobWave.Mobs.Count == 0 && Stage == FinalStage)
+            {
+                SetVictoryToDatabase();
+            }
+        }
+
+        private void MoveToTheNextStage()
+        {
+            Stage++;
+            mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
+            DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
+        }
+
+        private void SetVictoryToDatabase()
+        {
+            DatabaseController.Instance.UpdatePlayIsVictory(Player_ID, Map_ID, '1');
+            Stage++;
+            if (!VictoryScreen.Instance.isOpenning())
+                VictoryScreen.Instance.DoOpen();
         }
 
         private void Spawner_Update(object sender, ElapsedEventArgs e)
