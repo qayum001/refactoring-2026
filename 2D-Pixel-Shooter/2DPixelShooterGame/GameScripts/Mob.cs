@@ -10,27 +10,12 @@ using System.Timers;
 
 namespace _2DPixelShooterGame.GameScripts
 {
-    public abstract class Mob
+    public abstract class Mob : BaseEntity
     {
         protected string Name;
-        protected int HP;
-        protected int HPMAX;
-        protected int Speed;
         protected int Strength;
-        protected int directNum;
-        protected Point mobXY;
-
-        protected int totalFrame = 0;
-        protected int currentFrame = 0;
-        protected int countToDelay = 0;
-        protected int delayThreshold = 30;
-
-        protected bool goUp, goDown, goLeft, goRight;
-        protected bool isDead = false;
-        protected bool isHPZero = false;
-        protected bool isAttacking = false;
-
-        protected int getDamage;
+        private int MAXHP;
+        
         protected int goldBonus;
 
         protected Image currentImage;
@@ -38,17 +23,18 @@ namespace _2DPixelShooterGame.GameScripts
         //Set Up
         public void SetUp()
         {
+            delayThreshold = 30;
             mobImages = AssetsLoader.Instance.LoadGOMob(Name);
             SetMobMoveImage(0);
             SetEvents();
         }
         public virtual void SetUpStats(int x, int y, int hp, int strength, int speed)
         {
-            HP = HPMAX = hp;
+            this.hp = MAXHP = hp;
             Strength = strength;
-            Speed = speed;
-            this.mobXY.X = x;
-            this.mobXY.Y = y;
+            this.speed = speed;
+            Position.X = x;
+            Position.Y = y;
         }
         private void SetMobMoveImage(int direct)
         {
@@ -80,7 +66,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (!isDead)
             {
-                e.Graphics.DrawImage(currentImage, mobXY.X, mobXY.Y, currentImage.Width, currentImage.Height);
+                e.Graphics.DrawImage(currentImage, Position.X, Position.Y, currentImage.Width, currentImage.Height);
                 e.Graphics.DrawRectangle(new Pen(Color.Red, 1), GetHitBox());
                 e.Graphics.DrawRectangle(new Pen(Color.PaleVioletRed, 3), MobHPBar(0));
                 e.Graphics.FillRectangle(new SolidBrush(Color.Red), MobHPBar(1));
@@ -111,11 +97,11 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (type == 1)
             {
-                return new Rectangle(mobXY.X, mobXY.Y - currentImage.Height / 2, currentImage.Width - ((currentImage.Width - HP * currentImage.Width / HPMAX)), 5);
+                return new Rectangle(Position.X, Position.Y - currentImage.Height / 2, currentImage.Width - ((currentImage.Width - hp * currentImage.Width / MAXHP)), 5);
             }
             else
             {
-                return new Rectangle(mobXY.X, mobXY.Y - currentImage.Height / 2, currentImage.Width, 5);
+                return new Rectangle(Position.X, Position.Y - currentImage.Height / 2, currentImage.Width, 5);
             }
         }
         //Convert
@@ -137,13 +123,13 @@ namespace _2DPixelShooterGame.GameScripts
         }
 
         //Public Variables
-        public Point GetCoordination() { return mobXY; }
+        public Point GetCoordination() { return Position; }
         public int GetDirectNum() { return directNum; }
         public Rectangle GetHitBox()
         {
-            if (!isHPZero)
+            if (!isZeroHp)
             {
-                return new Rectangle(mobXY.X, mobXY.Y, currentImage.Width, currentImage.Height);
+                return new Rectangle(Position.X, Position.Y, currentImage.Width, currentImage.Height);
             }
             else
             {
@@ -191,7 +177,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public void MobDead()
         {
-            if (isHPZero)
+            if (isZeroHp)
             {
                 if (isDead == false)
                 {
@@ -223,7 +209,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public virtual void DetectPlayer()
         {
-            if (!isDead && !isHPZero)
+            if (!isDead && !isZeroHp)
             {
                 if (GetHitBox().IntersectsWith(GameManager.Instance.P.GetHitBox()))
                 {
@@ -237,37 +223,37 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public virtual void MoveToPlayer()
         {
-            if (!isDead && !isHPZero)
+            if (!isDead && !isZeroHp)
             {
                 if (!isAttacking)
                 {
-                    if (mobXY.X - currentImage.Width / 3 > GameManager.Instance.P.GetCoordination().X)
+                    if (Position.X - currentImage.Width / 3 > GameManager.Instance.P.GetCoordination().X)
                     {
-                        mobXY.X -= Speed;
+                        Position.X -= speed;
                         goLeft = true;
                         goRight = false;
                         goDown = false;
                         goUp = false;
                     }
-                    if (mobXY.X + currentImage.Width / 3 < GameManager.Instance.P.GetCoordination().X)
+                    if (Position.X + currentImage.Width / 3 < GameManager.Instance.P.GetCoordination().X)
                     {
-                        mobXY.X += Speed;
+                        Position.X += speed;
                         goRight = true;
                         goLeft = false;
                         goDown = false;
                         goUp = false;
                     }
-                    if (mobXY.Y + currentImage.Height / 3 < GameManager.Instance.P.GetCoordination().Y)
+                    if (Position.Y + currentImage.Height / 3 < GameManager.Instance.P.GetCoordination().Y)
                     {
-                        mobXY.Y += Speed;
+                        Position.Y += speed;
                         goDown = true;
                         goUp = false;
                         goLeft = false;
                         goRight = false;
                     }
-                    if (mobXY.Y - currentImage.Height / 3 > GameManager.Instance.P.GetCoordination().Y)
+                    if (Position.Y - currentImage.Height / 3 > GameManager.Instance.P.GetCoordination().Y)
                     {
-                        mobXY.Y -= Speed;
+                        Position.Y -= speed;
                         goUp = true;
                         goDown = false;
                         goLeft = false;
@@ -279,7 +265,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public virtual void AttackPlayer()
         {
-            if (!isHPZero && !isDead)
+            if (!isZeroHp && !isDead)
             {
                 if (isAttacking)
                 {
@@ -296,14 +282,14 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public void DealDamage(int damage)
         {
-            if (!isDead && !isHPZero)
+            if (!isDead && !isZeroHp)
             {
-                if (HP + damage > 0)
-                    HP += damage;
+                if (hp + damage > 0)
+                    hp += damage;
                 else
                 {
-                    HP = 0;
-                    isHPZero = true;
+                    hp = 0;
+                    isZeroHp = true;
                 }
             }
         }
@@ -332,7 +318,7 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 return;
             }
-            if (!isHPZero && !isDead)
+            if (!isZeroHp && !isDead)
             {
                 MoveToPlayer();
                 DetectPlayer();
@@ -341,7 +327,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public void CheckDead()
         {
-            if (isHPZero && !isDead)
+            if (isZeroHp && !isDead)
             {
                 SetMobDeadImage(directNum);
                 MobDead();
