@@ -252,34 +252,22 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Left)
             {
-                SetMovementProperties(3, pressed);
-                checkKey[temp] = false;
-                if (!checkKey.ContainsValue(true))
-                    SetPlayerIdleImage(directNum);
+                HandleKeyUp(temp, 3);
             }
-
+            
             if (temp == Keys.Right)
             {
-                SetMovementProperties(2, pressed);
-                checkKey[temp] = false;
-                if (!checkKey.ContainsValue(true))
-                    SetPlayerIdleImage(directNum);
+                HandleKeyUp(temp, 2);
             }
 
             if (temp == Keys.Up)
             {
-                SetMovementProperties(1, pressed);
-                checkKey[temp] = false;
-                if (!checkKey.ContainsValue(true))
-                    SetPlayerIdleImage(directNum);
+                HandleKeyUp(temp, 1);
             }
 
             if (temp == Keys.Down)
             {
-                SetMovementProperties(0, pressed);
-                checkKey[temp] = false;
-                if (!checkKey.ContainsValue(true))
-                    SetPlayerIdleImage(directNum);
+                HandleKeyUp(temp, 0);
             }
 
             if (temp == Keys.A)
@@ -291,6 +279,15 @@ namespace _2DPixelShooterGame.GameScripts
                     SetPlayerIdleImage(directNum);
                 }
             }
+        }
+
+        private void HandleKeyUp(Keys temp, int direction)
+        {
+            bool pressed;
+            SetMovementProperties(direction, false);
+            checkKey[temp] = false;
+            if (!checkKey.ContainsValue(true))
+                SetPlayerIdleImage(directNum);
         }
 
         private void Player_Paint(object sender, PaintEventArgs e)
