@@ -20,6 +20,15 @@ namespace _2DPixelShooterGame.GameScripts
 
         protected Image currentImage;
         protected Dictionary<string, Image> mobImages;
+        
+        protected Mob(string name, int x, int y, int hp, int strength, int speed, int gold)
+        {
+            this.Name = name;
+            this.goldBonus = gold;
+            SetUpStats(x, y, hp, strength, speed);
+            SetUp();
+        }
+        
         //Set Up
         public void SetUp()
         {

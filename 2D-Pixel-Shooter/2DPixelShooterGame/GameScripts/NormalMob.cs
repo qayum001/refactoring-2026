@@ -8,12 +8,7 @@ namespace _2DPixelShooterGame.GameScripts
 {
     public class NormalMob : Mob
     {
-        public NormalMob(string name, int x, int y, int hp, int strength, int speed, int gold)
-        {
-            this.Name = name;
-            this.goldBonus = gold;
-            SetUpStats(x, y, hp, strength, speed);
-            SetUp();
-        }
+        public NormalMob(string name, int x, int y, int hp, int strength, int speed, int gold) 
+            : base(name, x, y, hp, strength, speed, gold) { }
     }
 }
