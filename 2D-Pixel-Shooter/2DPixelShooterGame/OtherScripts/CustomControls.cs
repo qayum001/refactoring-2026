@@ -56,7 +56,7 @@ namespace _2DPixelShooterGame.OtherScripts
             }
             return label;
         }
-        public Button CustomBtn(string Content, Point Coor, Color TextColor, Font TextFont, Image Icon = null, Image Background = null)
+        public Button CustomBtn(string Content, Point Coor, Color TextColor, Font TextFont)
         {
             Button btn = new Button();
             btn.Text = Content;
@@ -66,20 +66,7 @@ namespace _2DPixelShooterGame.OtherScripts
             btn.AutoSize = true;
             btn.FlatStyle = FlatStyle.Flat;
             btn.FlatAppearance.BorderSize = 0;
-            if (Background != null)
-            {
-                btn.BackColor = System.Drawing.Color.Transparent;
-                btn.BackgroundImage = Background;
-                btn.BackgroundImageLayout = ImageLayout.Stretch;
-                btn.TextImageRelation = TextImageRelation.ImageBeforeText;
-            }
-            if (Icon != null)
-            {
-                btn.Image = Icon;
-                btn.ImageAlign = ContentAlignment.MiddleLeft;
-                btn.TextAlign = ContentAlignment.MiddleLeft;
 
-            }
             btn.EnabledChanged += (object sender, EventArgs e) =>
             {
                 Button temp = (Button)sender;
