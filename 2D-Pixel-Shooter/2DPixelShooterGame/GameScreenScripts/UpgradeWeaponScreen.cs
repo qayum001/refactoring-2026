@@ -97,7 +97,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             UpgradeWeaponModal.ShowIcon = false;
             UpgradeWeaponModal.Size = new Size(400, 450);
             UpgradeWeaponModal.FormBorderStyle = FormBorderStyle.None;
-            UpgradeWeaponModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            UpgradeWeaponModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             UpgradeWeaponModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -109,9 +109,9 @@ namespace _2DPixelShooterGame.GameScreenScripts
             var wName = GameManager.P.GetWeaponName();
             var wID = GameManager.P.GetWeaponID();
 
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 12, FontStyle.Italic | FontStyle.Bold);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 12, FontStyle.Italic | FontStyle.Bold);
 
             var title = CustomControls.Instance.CustomLabel("UPGRADE", new Point(120, 25), Color.White, fontTitle, 1);
 
@@ -120,11 +120,11 @@ namespace _2DPixelShooterGame.GameScreenScripts
             CurrentWeapon_Name_Label = CustomControls.Instance.CustomLabel(currWeaponName, new Point(193, 118), Color.OrangeRed, font1, 1);
             CurrentWeapon_Panel.Size = new Size(64, 64);
             CurrentWeapon_Panel.Location = new Point(285, 91);
-            CurrentWeapon_Panel.BackgroundImage = AssetsLoader.Instance.UIBorders["tile038"];
+            CurrentWeapon_Panel.BackgroundImage = AssetsLoader.GetAsset(AssetType.Borders, "tile038");
             CurrentWeapon_Pic.Size = new Size(32, 32);
             CurrentWeapon_Pic.Location = new Point(16, 16);
             CurrentWeapon_Pic.BackColor = Color.Transparent;
-            CurrentWeapon_Pic.BackgroundImage = AssetsLoader.Instance.GOWeapon[wName];
+            CurrentWeapon_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Weapon, wName);
             CurrentWeapon_Pic.BackgroundImageLayout = ImageLayout.Stretch;
 
             nextWeaponName = DatabaseController.Instance.GetWeaponName(DatabaseController.Instance.GetNextWeaponID(wID));
@@ -132,11 +132,11 @@ namespace _2DPixelShooterGame.GameScreenScripts
             NextWeapon_Name_Label = CustomControls.Instance.CustomLabel(nextWeaponName, new Point(193, 222), Color.BlueViolet, font, 1);
             NextWeapon_Panel.Size = new Size(64, 64);
             NextWeapon_Panel.Location = new Point(285, 194);
-            NextWeapon_Panel.BackgroundImage = AssetsLoader.Instance.UIBorders["tile038"];
+            NextWeapon_Panel.BackgroundImage = AssetsLoader.GetAsset(AssetType.Borders, "tile038");
             NextWeapon_Pic.Size = new Size(32, 32);
             NextWeapon_Pic.BackColor = Color.Transparent;
             NextWeapon_Pic.Location = new Point(16, 16);
-            NextWeapon_Pic.BackgroundImage = AssetsLoader.Instance.GOWeapon[nextWeaponName];
+            NextWeapon_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Weapon, nextWeaponName);
             NextWeapon_Pic.BackgroundImageLayout = ImageLayout.Stretch;
 
             priceToUpgrade = DatabaseController.Instance.GetWeaponPrice(wID);
@@ -145,7 +145,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
 
             GoldIcon.Size = new Size(32, 32);
             GoldIcon.Location = new Point(300, 293);
-            GoldIcon.BackgroundImage = AssetsLoader.Instance.UIIcons["Money Icon"];
+            GoldIcon.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Money Icon");
             GoldIcon.BackgroundImageLayout = ImageLayout.Stretch;
             GoldIcon.BackColor = Color.Transparent;
 
@@ -154,7 +154,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(UpgradeWeaponModal.Width - 60, 25);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
             UpgradeWeaponModal.Controls.Add(title);
@@ -221,8 +221,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
             CurrentWeapon_Name_Label.Text = currWeaponName;
             NextWeapon_Name_Label.Text = nextWeaponName;
             Price_Label.Text = priceToUpgrade;
-            CurrentWeapon_Pic.BackgroundImage = AssetsLoader.Instance.GOWeapon[currWeaponName];
-            NextWeapon_Pic.BackgroundImage = AssetsLoader.Instance.GOWeapon[nextWeaponName];
+            CurrentWeapon_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Weapon, currWeaponName);
+            NextWeapon_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Weapon, nextWeaponName);
         }
 
         public void ResetUI()

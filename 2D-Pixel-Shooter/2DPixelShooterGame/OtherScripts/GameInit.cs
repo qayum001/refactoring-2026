@@ -51,7 +51,7 @@ namespace _2DPixelShooterGame.OtherScripts
             gW.StartPosition = FormStartPosition.CenterScreen;
             gW.MaximizeBox = false;
             gW.ShowIcon = false;
-            SoundPlayer soundPlayer = new SoundPlayer(AssetsLoader.Instance.Audio["BG Audio"]);
+            SoundPlayer soundPlayer = new SoundPlayer(AssetsLoader.Audio["BG Audio"]);
             soundPlayer.PlayLooping();
         }
         public void SetGameWindowUI()

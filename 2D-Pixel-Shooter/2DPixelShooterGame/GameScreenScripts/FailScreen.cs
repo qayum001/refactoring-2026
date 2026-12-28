@@ -67,7 +67,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             FailModal.ShowIcon = false;
             FailModal.Size = new Size(400, 400);
             FailModal.FormBorderStyle = FormBorderStyle.None;
-            FailModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            FailModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             FailModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -76,14 +76,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetFailUI()
         {
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 15);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 15);
             var Title_Label = CustomControls.Instance.CustomLabel("FAIL", new Point(160, 20), Color.White, fontTitle, 1);
 
             FailPic.Size = new Size(64, 64);
             FailPic.Location = new Point(166, 76);
             FailPic.BackColor = Color.Transparent;
-            FailPic.BackgroundImage = AssetsLoader.Instance.GOPlayer["FrontDeath"];
+            FailPic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Player, "FrontDeath");
             FailPic.BackgroundImageLayout = ImageLayout.Stretch;
 
             Content_Label = CustomControls.Instance.CustomLabel(

@@ -30,7 +30,7 @@ namespace _2DPixelShooterGame.GameScripts
         public void SetUp()
         {
             delayThreshold = 30;
-            entityImages = AssetsLoader.Instance.LoadGOMob(Name);
+            entityImages = AssetsLoader.LoadGOMob(Name);
             SetMobMoveImage(0);
             SetEvents();
         }

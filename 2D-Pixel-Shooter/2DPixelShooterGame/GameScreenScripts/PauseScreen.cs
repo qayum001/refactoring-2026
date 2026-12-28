@@ -65,7 +65,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             PauseModal.ShowIcon = false;
             PauseModal.Size = new Size(400, 400);
             PauseModal.FormBorderStyle = FormBorderStyle.None;
-            PauseModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            PauseModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             PauseModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -74,8 +74,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetPauseUI()
         {
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 15);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 15);
             var Title_Label = CustomControls.Instance.CustomLabel("PAUSE", new Point(150, 20), Color.White, fontTitle, 1);
 
             Resume_Button = CustomControls.Instance.CustomBtn("Resume", new Point(150, 150), Color.Red, font);

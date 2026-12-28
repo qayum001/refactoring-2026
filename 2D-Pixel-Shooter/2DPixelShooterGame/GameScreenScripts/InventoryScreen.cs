@@ -66,7 +66,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             InventoryModal.ShowIcon = false;
             InventoryModal.Size = new Size(491, 500);
             InventoryModal.FormBorderStyle = FormBorderStyle.None;
-            InventoryModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            InventoryModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             InventoryModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -84,10 +84,10 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(InventoryModal.Width - 60, 25);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
             var Title_Label = CustomControls.Instance.CustomLabel("INVENTORY", new Point(140, 25), Color.White, fontTitle, 1);
             InventoryModal.Controls.Add(Title_Label);
             InventoryModal.Controls.Add(Inventory_Panel);
@@ -105,8 +105,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
 
         public void UpdateUI()
         {
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 12);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 12);
             var tb = DatabaseController.Instance.DataSet.Tables["INVENTORY"];
             int i = 0;
             for (int j = 0; j < tb.Rows.Count; j++)
@@ -173,14 +173,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
                         }
                     };
                     border.Name = IID;
-                    border.BackgroundImage = AssetsLoader.Instance.UIBorders["tile002"];
+                    border.BackgroundImage = AssetsLoader.GetAsset(AssetType.Borders, "tile002");
                     border.BackgroundImageLayout = ImageLayout.Stretch;
                     border.Size = new Size(64, 64);
                     border.Location = new Point(3, +padding * i);
                     item_Pic.Name = tb.Rows[i].ItemArray[0].ToString();
                     item_Pic.Size = new Size(32, 32);
                     item_Pic.Location = new Point(16, 16);
-                    item_Pic.BackgroundImage = AssetsLoader.Instance.GOItem[Item_Name];
+                    item_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Item, Item_Name);
                     item_Pic.BackgroundImageLayout = ImageLayout.Stretch;
                     border.Controls.Add(item_Pic);
                     if (!this.Inventory_Panel.Controls.ContainsKey(border.Name))

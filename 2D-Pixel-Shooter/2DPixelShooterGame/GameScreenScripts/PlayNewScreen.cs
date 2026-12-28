@@ -71,7 +71,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             PlayNewModal.ShowIcon = false;
             PlayNewModal.FormBorderStyle = FormBorderStyle.None;
             PlayNewModal.Size = new Size(800, 500);
-            PlayNewModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            PlayNewModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             PlayNewModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -88,8 +88,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetPlayerCreateUI()
         {
-            var fontT = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
+            var fontT = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
 
             Player_Name_TextBox = new TextBox();
             Player_Canvas = new PictureBox();
@@ -111,8 +111,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetMapSelectUI()
         {
-            var fontT = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
+            var fontT = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
 
             Map_ListView = new ListView();
 
@@ -123,7 +123,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Map_ImageList = new ImageList();
             var dt = DatabaseController.Instance.DataSet.Tables["MAPS"];
             Map_ImageList.ImageSize = new Size(256, 171);
-            var mapImages = AssetsLoader.Instance.UIMaps;
+            var mapImages = AssetsLoader.GetAssetDictionary(AssetType.Maps);
             for (int i = 0; i < dt.Rows.Count; i++)
             {
                 if (!Map_ImageList.Images.ContainsKey(dt.Rows[i].ItemArray[0].ToString()))
@@ -144,13 +144,13 @@ namespace _2DPixelShooterGame.GameScreenScripts
             SetPlayerCreatePanel();
             SetPlayerCreateUI();
             SetMapSelectUI();
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 17);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 17);
             Play_Button = CustomControls.Instance.CustomBtn("Play", new Point(333, 390), Color.Red, font);
             Play_Button.Width = 150;
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(PlayNewModal.Width - 50, 20);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
             PlayNewModal.Controls.Add(Play_Button);
             PlayNewModal.Controls.Add(Exit);
@@ -180,7 +180,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void PlayerCanvas_Paint(object sender, PaintEventArgs e)
         {
-            e.Graphics.DrawImage(AssetsLoader.Instance.GOPlayer["FrontIdle"], new Point(0, 0));
+            e.Graphics.DrawImage(AssetsLoader.GetAsset(AssetType.Player, "FrontIdle"), new Point(0, 0));
         }
 
         private void Play_Button_Click(object sender, EventArgs e)

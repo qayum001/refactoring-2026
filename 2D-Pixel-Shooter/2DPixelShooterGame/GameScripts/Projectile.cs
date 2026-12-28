@@ -22,7 +22,7 @@ namespace _2DPixelShooterGame.GameScripts
         private bool isHitPlayer = false;
         private readonly int damageAmount = 10;
         private Image currentImage;
-        private Dictionary<string, Image> projectileImages = AssetsLoader.Instance.GOProjectile;
+        private IReadOnlyDictionary<string, Image> projectileImages = AssetsLoader.GetAssetDictionary(AssetType.Projectile);
 
         public Projectile(dynamic sO)
         {

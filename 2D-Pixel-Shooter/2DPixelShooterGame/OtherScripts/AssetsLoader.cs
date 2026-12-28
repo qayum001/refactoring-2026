@@ -7,12 +7,26 @@ using System.Threading.Tasks;
 
 namespace _2DPixelShooterGame.OtherScripts
 {
+    public enum AssetType
+    {
+        Maps, 
+        Icons,
+        Borders,
+        Backgrounds,
+        Panels,
+        IconStages,
+        Player,
+        Projectile,
+        Weapon,
+        Item
+    }
+    
     public class AssetsLoader
     {
         private AssetsLoader() { }
         private static AssetsLoader instance;
         private readonly static object _lock = new object();
-        public static AssetsLoader Instance
+        private static AssetsLoader Instance
         {
             get
             {
@@ -29,23 +43,47 @@ namespace _2DPixelShooterGame.OtherScripts
                 }
                 return instance;
             }
-            private set { instance = value; }
         }
-        public Dictionary<string, Image> UIMaps = new Dictionary<string, Image>();
-        public Dictionary<string, Image> UIIcons = new Dictionary<string, Image>();
-        public Dictionary<string, Image> UIBorders = new Dictionary<string, Image>();
-        public Dictionary<string, Image> UIBG = new Dictionary<string, Image>();
-        public Dictionary<string, Image> UIPanels = new Dictionary<string, Image>();
-        public Dictionary<string, Image> UIIconStages = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIMaps = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIIcons = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIBorders = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIBG = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIPanels = new Dictionary<string, Image>();
+        private Dictionary<string, Image> UIIconStages = new Dictionary<string, Image>();
 
-        public Dictionary<string, Image> GOPlayer = new Dictionary<string, Image>();
-        public Dictionary<string, Image> GOProjectile = new Dictionary<string, Image>();
-        public Dictionary<string, Image> GOWeapon = new Dictionary<string, Image>();
-        public Dictionary<string, Image> GOItem = new Dictionary<string, Image>();
+        private Dictionary<string, Image> GOPlayer = new Dictionary<string, Image>();
+        private Dictionary<string, Image> GOProjectile = new Dictionary<string, Image>();
+        private Dictionary<string, Image> GOWeapon = new Dictionary<string, Image>();
+        private Dictionary<string, Image> GOItem = new Dictionary<string, Image>();
 
-        public Dictionary<string, string> Audio = new Dictionary<string, string>();
+        private Dictionary<string, string> audio = new Dictionary<string, string>();
+        private PrivateFontCollection fonts = new PrivateFontCollection();
 
-        public PrivateFontCollection Fonts = new PrivateFontCollection();
+        public static IReadOnlyDictionary<string, string> Audio => Instance.audio;
+        public static PrivateFontCollection Fonts => Instance.fonts;
+
+        public static Image GetAsset(AssetType type, string key)
+        {
+            return GetAssetDictionary(type)[key];
+        }
+
+        public static IReadOnlyDictionary<string, Image> GetAssetDictionary(AssetType type)
+        {
+            return type switch
+            {
+                AssetType.Maps => Instance.UIMaps,
+                AssetType.Icons => Instance.UIIcons,
+                AssetType.Borders => Instance.UIBorders,
+                AssetType.Backgrounds => Instance.UIBG,
+                AssetType.Panels => Instance.UIPanels,
+                AssetType.IconStages => Instance.UIIconStages,
+                AssetType.Player => Instance.GOPlayer,
+                AssetType.Projectile => Instance.GOProjectile,
+                AssetType.Weapon => Instance.GOWeapon,
+                AssetType.Item => Instance.GOItem,
+                _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+            };
+        }
         private void LoadAssets()
         {
             LoadUIMaps();
@@ -166,7 +204,7 @@ namespace _2DPixelShooterGame.OtherScripts
             }
         }
 
-        public Dictionary<string, Image> LoadGOMob(string Name)
+        public static Dictionary<string, Image> LoadGOMob(string Name)
         {
             var files = Directory.GetFiles("..\\..\\..\\Assets\\GameObject\\Mobs\\" + Name, "*.gif");
             var stores = new Dictionary<string, Image>();
@@ -183,17 +221,17 @@ namespace _2DPixelShooterGame.OtherScripts
             var files = Directory.GetFiles("..\\..\\..\\Assets\\Fonts", "*.ttf");
             foreach (var file in files)
             {
-                Fonts.AddFontFile(file);
+                fonts.AddFontFile(file);
             }
         }
 
-        public void LoadAudio()
+        private void LoadAudio()
         {
             var files = Directory.GetFiles("..\\..\\..\\Assets\\Audio", "*.wav");
             foreach (var file in files)
             {
                 var fileName = Path.GetFileName(file).Split('.')[0];
-                Audio.Add(fileName, Path.GetFullPath(file));
+                audio.Add(fileName, Path.GetFullPath(file));
             }
         }
     }

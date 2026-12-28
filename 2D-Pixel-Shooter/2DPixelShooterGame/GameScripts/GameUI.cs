@@ -67,7 +67,7 @@ namespace _2DPixelShooterGame.GameScripts
         private void SetGameCanvas()
         {
             gameCanvas.Size = GameInit.Instance.gW.Size;
-            gameCanvas.BackgroundImage = AssetsLoader.Instance.UIMaps[GameManager.Instance.Map_Name];
+            gameCanvas.BackgroundImage = AssetsLoader.GetAsset(AssetType.Maps, GameManager.Instance.Map_Name);
             gameUI_Panel.Controls.Add(gameCanvas);
         }
         private void SetEvents()
@@ -87,11 +87,11 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public void GameCanvas_Paint(object sender, PaintEventArgs e)
         {
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[0], 12);
-            var hpImg = AssetsLoader.Instance.UIPanels["HPPanel"];
-            var ammoImg = AssetsLoader.Instance.UIPanels["AmmoPanel"];
-            var moneyImg = AssetsLoader.Instance.UIPanels["MoneyPanel"];
-            var stagePanel = AssetsLoader.Instance.UIIconStages[GameManager.Instance.Stage <= GameManager.Instance.FinalStage ? GameManager.Instance.Stage.ToString() : "10"];
+            var font = new Font(AssetsLoader.Fonts.Families[0], 12);
+            var hpImg = AssetsLoader.GetAsset(AssetType.Panels, "HPPanel");
+            var ammoImg = AssetsLoader.GetAsset(AssetType.Panels, "AmmoPanel");
+            var moneyImg = AssetsLoader.GetAsset(AssetType.Panels, "MoneyPanel");
+            var stagePanel = AssetsLoader.GetAsset(AssetType.IconStages, GameManager.Instance.Stage <= GameManager.Instance.FinalStage ? GameManager.Instance.Stage.ToString() : "10");
             e.Graphics.DrawImage(hpImg, 10, 10, hpImg.Width, hpImg.Height);
             e.Graphics.DrawString(GameManager.P.GetHp() > 0 ? GameManager.P.GetHp().ToString() : "0", font, new SolidBrush(Color.DarkRed), 65, 17);
             e.Graphics.DrawImage(moneyImg, 10 * 2 + hpImg.Width, 10, moneyImg.Width, moneyImg.Height);

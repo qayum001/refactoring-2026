@@ -69,7 +69,7 @@ namespace _2DPixelShooterGame.DatabaseScripts
             DBConfigurationModal.ShowIcon = false;
             DBConfigurationModal.StartPosition = FormStartPosition.CenterScreen;
             DBConfigurationModal.FormBorderStyle = FormBorderStyle.None;
-            DBConfigurationModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            DBConfigurationModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             DBConfigurationModal.AutoSize = true;
             DBConfigurationModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
@@ -79,9 +79,9 @@ namespace _2DPixelShooterGame.DatabaseScripts
         }
         private void SetDBConfiUI()
         {
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 15);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 10);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 15);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 10);
 
             var Title = CustomControls.Instance.CustomLabel("CONNECT TO DATABASE", new Point(50, 22), Color.White, fontTitle, 1);
 
@@ -121,7 +121,7 @@ namespace _2DPixelShooterGame.DatabaseScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(DBConfigurationModal.Width - 50, 20);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
             DBConfigurationModal.Controls.Add(Title);

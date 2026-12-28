@@ -67,7 +67,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             VictoryModal.ShowIcon = false;
             VictoryModal.Size = new Size(400, 400);
             VictoryModal.FormBorderStyle = FormBorderStyle.None;
-            VictoryModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            VictoryModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             VictoryModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -76,14 +76,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetVictoryUI()
         {
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
             var Title_Label = CustomControls.Instance.CustomLabel("VICTORY", new Point(135, 20), Color.White, fontTitle, 1);
 
             StarPic.Size = new Size(64, 64);
             StarPic.Location = new Point(166, 76);
             StarPic.BackColor = Color.Transparent;
-            StarPic.BackgroundImage = AssetsLoader.Instance.UIIcons["Star Icon"];
+            StarPic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Star Icon");
             StarPic.BackgroundImageLayout = ImageLayout.Stretch;
 
             Content_Label = CustomControls.Instance.CustomLabel(

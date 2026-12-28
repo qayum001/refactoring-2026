@@ -64,7 +64,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             LoadPlayModal.MinimizeBox = false;
             LoadPlayModal.MaximizeBox = false;
             LoadPlayModal.ShowIcon = false;
-            LoadPlayModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            LoadPlayModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             LoadPlayModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -73,8 +73,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetLoadPlayUI()
         {
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 15);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[0], 7);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 15);
+            var font1 = new Font(AssetsLoader.Fonts.Families[0], 7);
 
             DatabaseController.Instance.GetAllTablesData();
             PlayHistoryGridView = new DataGridView();
@@ -95,7 +95,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(LoadPlayModal.Width - 70, 20);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
             LoadPlayModal.Controls.Add(PlayAgain_Button);

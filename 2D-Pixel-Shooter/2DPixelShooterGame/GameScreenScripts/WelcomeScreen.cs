@@ -52,16 +52,16 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private void SetWelcomeScreenPanel()
         {
             WelcomeScreenPanel.Dock = DockStyle.Fill;
-            WelcomeScreenPanel.BackgroundImage = AssetsLoader.Instance.UIBG["GameBG"];
+            WelcomeScreenPanel.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "GameBG");
             WelcomeScreenPanel.BackgroundImageLayout = ImageLayout.Stretch;
             GameInit.Instance.gW.Controls.Add(WelcomeScreenPanel);
         }
         private void SetWelcomeScreenUI()
         {
-            var titleFont = new Font(AssetsLoader.Instance.Fonts.Families[1], 30);
+            var titleFont = new Font(AssetsLoader.Fonts.Families[1], 30);
             GameTitle = CustomControls.Instance.CustomLabel("The Last Man", new Point(550, 50), Color.Red, titleFont, 1);
 
-            var sectionFont = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
+            var sectionFont = new Font(AssetsLoader.Fonts.Families[1], 20);
             PlayNew = CustomControls.Instance.CustomLabel("Play New", new Point(50, 150), Color.White, sectionFont, 0);
             LoadPlay = CustomControls.Instance.CustomLabel("Load Play", new Point(50, 200), Color.White, sectionFont, 0);
             Guide = CustomControls.Instance.CustomLabel("Guide", new Point(50, 250), Color.White, sectionFont, 0);

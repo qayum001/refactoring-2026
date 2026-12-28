@@ -66,14 +66,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
         {
             Settings_Panel = new Panel();
             Settings_Panel.Dock = DockStyle.Fill;
-            Settings_Panel.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            Settings_Panel.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             Settings_Panel.BackgroundImageLayout = ImageLayout.Stretch;
             SettingModal.Controls.Add(Settings_Panel);
         }
         private void SetSettingsUI()
         {
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 17);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 17);
 
             var Title = CustomControls.Instance.CustomLabel("GAME MODE", new Point(100, 20), Color.White, font, 1);
             Easy = CustomControls.Instance.CustomLabel("Easy", new Point(10, 100), Color.White, font1, 1);
@@ -83,7 +83,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(SettingModal.Width - 50, 20);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
             SettingModal.Controls.Add(Settings_Panel);

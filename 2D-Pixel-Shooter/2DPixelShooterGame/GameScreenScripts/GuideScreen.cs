@@ -63,7 +63,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             GuideModal.ShowIcon = false;
             GuideModal.StartPosition = FormStartPosition.CenterScreen;
             GuideModal.FormBorderStyle = FormBorderStyle.None;
-            GuideModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            GuideModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             GuideModal.BackgroundImageLayout = ImageLayout.Stretch;
             GuideModal.AutoSize = true;
         }
@@ -77,15 +77,15 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetGuideUI()
         {
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 23);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 17);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 23);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 17);
 
             var Title = CustomControls.Instance.CustomLabel("GUIDE", new Point(289, 27), Color.White, font, 1);
 
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(GuideModal.Width - 60, 35);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
 
@@ -105,8 +105,8 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private void SetPlayModeContent()
         {
             ResetGuidePanelUI();
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 15);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 15);
             var content1 = CustomControls.Instance.CustomLabel("Play New: ", new Point(20, 30), Color.Red, font, 1);
             var content2 = CustomControls.Instance.CustomLabel("Choose PlayNew to create new game\n", new Point(30, 80), Color.White, font1, 1);
             var content3 = CustomControls.Instance.CustomLabel("Load Play: ", new Point(20, 160), Color.Red, font, 1);
@@ -123,12 +123,12 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private void SetButtonContent()
         {
             ResetGuidePanelUI();
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 17);
-            var img1 = AssetsLoader.Instance.UIIcons["A Button Icon"];
-            var img2 = AssetsLoader.Instance.UIIcons["S Button Icon"];
-            var img3 = AssetsLoader.Instance.UIIcons["U Button Icon"];
-            var img4 = AssetsLoader.Instance.UIIcons["I Button Icon"];
-            var img5 = AssetsLoader.Instance.UIIcons["ESC Button Icon"];
+            var font = new Font(AssetsLoader.Fonts.Families[1], 17);
+            var img1 = AssetsLoader.GetAsset(AssetType.Icons, "A Button Icon");
+            var img2 = AssetsLoader.GetAsset(AssetType.Icons, "S Button Icon");
+            var img3 = AssetsLoader.GetAsset(AssetType.Icons, "U Button Icon");
+            var img4 = AssetsLoader.GetAsset(AssetType.Icons, "I Button Icon");
+            var img5 = AssetsLoader.GetAsset(AssetType.Icons, "ESC Button Icon");
             var pb1 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 30), img1, ImageLayout.Stretch);
             var pb2 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 80), img2, ImageLayout.Stretch);
             var pb3 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 130), img3, ImageLayout.Stretch);
@@ -157,11 +157,11 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private void SetControlContent()
         {
             ResetGuidePanelUI();
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 17);
-            var img1 = AssetsLoader.Instance.UIIcons["ArrowDown Button Icon"];
-            var img2 = AssetsLoader.Instance.UIIcons["ArrowLeft Button Icon"];
-            var img3 = AssetsLoader.Instance.UIIcons["ArrowRight Button Icon"];
-            var img4 = AssetsLoader.Instance.UIIcons["ArrowUp Button Icon"];
+            var font = new Font(AssetsLoader.Fonts.Families[1], 17);
+            var img1 = AssetsLoader.GetAsset(AssetType.Icons, "ArrowDown Button Icon");
+            var img2 = AssetsLoader.GetAsset(AssetType.Icons, "ArrowLeft Button Icon");
+            var img3 = AssetsLoader.GetAsset(AssetType.Icons, "ArrowRight Button Icon");
+            var img4 = AssetsLoader.GetAsset(AssetType.Icons, "ArrowUp Button Icon");
             var pb1 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 30), img1, ImageLayout.Stretch);
             var pb2 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 80), img2, ImageLayout.Stretch);
             var pb3 = CustomControls.Instance.CustomPictureBox(new Size(32, 32), new Point(41, 130), img3, ImageLayout.Stretch);

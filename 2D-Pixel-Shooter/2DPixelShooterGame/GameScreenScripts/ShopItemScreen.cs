@@ -66,7 +66,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             ShopItemModal.ShowIcon = false;
             ShopItemModal.Size = new Size(721, 500);
             ShopItemModal.FormBorderStyle = FormBorderStyle.None;
-            ShopItemModal.BackgroundImage = AssetsLoader.Instance.UIBG["PanelBG"];
+            ShopItemModal.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "PanelBG");
             ShopItemModal.BackgroundImageLayout = ImageLayout.Stretch;
         }
         private void SetBackgroundModal()
@@ -75,9 +75,9 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void SetShopItemUI()
         {
-            var fontTitle = new Font(AssetsLoader.Instance.Fonts.Families[1], 20);
-            var font = new Font(AssetsLoader.Instance.Fonts.Families[1], 13);
-            var font1 = new Font(AssetsLoader.Instance.Fonts.Families[1], 12);
+            var fontTitle = new Font(AssetsLoader.Fonts.Families[1], 20);
+            var font = new Font(AssetsLoader.Fonts.Families[1], 13);
+            var font1 = new Font(AssetsLoader.Fonts.Families[1], 12);
 
             ShopItem_Panel.Name = "ShopPanel";
             ShopItem_Panel.Size = new Size(673, 370);
@@ -129,14 +129,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
                         MessageBox.Show("Choose the quality to buy");
                     }
                 };
-                border.BackgroundImage = AssetsLoader.Instance.UIBorders["tile002"];
+                border.BackgroundImage = AssetsLoader.GetAsset(AssetType.Borders, "tile002");
                 border.BackgroundImageLayout = ImageLayout.Stretch;
                 border.Size = new Size(64, 64);
                 border.Location = new Point(3, +padding * i);
                 item_Pic.Name = tb.Rows[i].ItemArray[0].ToString();
                 item_Pic.Size = new Size(32, 32);
                 item_Pic.Location = new Point(16, 16);
-                item_Pic.BackgroundImage = AssetsLoader.Instance.GOItem[tb.Rows[i].ItemArray[1].ToString()];
+                item_Pic.BackgroundImage = AssetsLoader.GetAsset(AssetType.Item, tb.Rows[i].ItemArray[1].ToString());
                 item_Pic.BackgroundImageLayout = ImageLayout.Stretch;
                 border.Controls.Add(item_Pic);
                 ShopItem_Panel.Controls.Add(border);
@@ -153,7 +153,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             Exit = new PictureBox();
             Exit.Size = new Size(30, 30);
             Exit.Location = new Point(ShopItemModal.Width - 60, 25);
-            Exit.BackgroundImage = AssetsLoader.Instance.UIIcons["Exit Icon"];
+            Exit.BackgroundImage = AssetsLoader.GetAsset(AssetType.Icons, "Exit Icon");
             Exit.BackgroundImageLayout = ImageLayout.Stretch;
 
             ShopItemModal.Controls.Add(Title);
