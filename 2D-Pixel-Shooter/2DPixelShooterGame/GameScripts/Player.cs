@@ -15,20 +15,11 @@ namespace _2DPixelShooterGame.GameScripts
     public class Player : BaseEntity
     {
         private string Player_ID;
-
-        //Stats
         private int Ammo;
         private int Gold;
-        
-        //flags
-        private bool goPressed = false;
-        
         private Dictionary<Keys, bool> checkKey = new Dictionary<Keys, bool>();
-
-        //Weapon
         private string Weapon_ID;
         private string Weapon_Name;
-        private Projectile projectile;
 
         private Player()
         {
@@ -115,8 +106,6 @@ namespace _2DPixelShooterGame.GameScripts
                 case Direction.Left: goLeft = pressed; break;
 
             }
-
-            goPressed = pressed;
         }
 
         private void SetEvents()
@@ -130,150 +119,108 @@ namespace _2DPixelShooterGame.GameScripts
         //Events
         private void Player_KeyDown(object sender, KeyEventArgs e)
         {
-            bool pressed = true;
-            var temp = e.KeyCode;
-            if (isDead)
+            if (isDead) return;
+
+            var key = e.KeyCode;
+            switch (key)
             {
+                case Keys.Left:
+                    HandleMoveKeyDown(key, Direction.Left);
+                    return;
+                case Keys.Right:
+                    HandleMoveKeyDown(key, Direction.Right);
+                    return;
+                case Keys.Up:
+                    HandleMoveKeyDown(key, Direction.Back);
+                    return;
+                case Keys.Down:
+                    HandleMoveKeyDown(key, Direction.Front);
+                    return;
+                case Keys.A:
+                    HandleAttackKeyDown();
+                    return;
+            }
+
+            if (!checkKey.ContainsValue(true))
+                HandleMenuKeyDown(key);
+        }
+
+        private void HandleMoveKeyDown(Keys key, Direction dir)
+        {
+            if (currentImage == entityImages[$"{dir}Walk"]) return;
+            SetMovementProperties(dir, true);
+            checkKey[key] = true;
+            SetPlayerMoveImage(direction);
+        }
+
+        private void HandleAttackKeyDown()
+        {
+            if (currentImage == entityImages[$"{direction}{GetWeaponName()}"])
                 return;
-            }
 
-            if (temp == Keys.Left)
-            {
-                if (currentImage != entityImages["LeftWalk"])
-                {
-                    SetMovementProperties(Direction.Left, pressed);
-                    checkKey[temp] = true;
-                    SetPlayerMoveImage(direction);
-                }
-            }
+            SetPlayerAttackImage(direction, GetWeaponName());
+            if (GetWeaponName().Equals("Knife") || Ammo <= 0) return;
+            DatabaseController.Instance.UpdatePlayerAmmo(Player_ID, -1);
+            UpdatePlayerStats();
+        }
 
-            if (temp == Keys.Right)
+        private static void HandleMenuKeyDown(Keys key)
+        {
+            switch (key)
             {
-                if (currentImage != entityImages["RightWalk"])
-                {
-                    SetMovementProperties(Direction.Right, pressed);
-                    checkKey[temp] = true;
-                    SetPlayerMoveImage(direction);
-                }
-            }
-
-            if (temp == Keys.Up)
-            {
-                if (currentImage != entityImages["BackWalk"])
-                {
-                    SetMovementProperties(Direction.Back, pressed);
-                    checkKey[temp] = true;
-                    SetPlayerMoveImage(direction);
-                }
-            }
-
-            if (temp == Keys.Down)
-            {
-                if (currentImage != entityImages["FrontWalk"])
-                {
-                    SetMovementProperties(Direction.Front, pressed);
-                    checkKey[temp] = true;
-                    SetPlayerMoveImage(direction);
-                }
-            }
-
-            if (temp == Keys.A)
-            {
-                if (currentImage != entityImages[$"{direction}{GetWeaponName()}"])
-                {
-                    SetPlayerAttackImage(direction, GetWeaponName());
-                    if (!GetWeaponName().Equals("Knife"))
-                    {
-                        if (Ammo > 0)
-                        {
-                            projectile = new Projectile(this);
-                            DatabaseController.Instance.UpdatePlayerAmmo(Player_ID, -1);
-                            UpdatePlayerStats();
-                        }
-                    }
-                }
-            }
-
-            if (temp == Keys.U && !checkKey.ContainsValue(true))
-            {
-                if (!UpgradeWeaponScreen.Instance.isSetUp)
-                    UpgradeWeaponScreen.Instance.SetUp();
-                if (!UpgradeWeaponScreen.Instance.isOpenning())
-                {
-                    GameUI.Instance.gameTimer.Stop();
+                case Keys.U:
+                    if (!UpgradeWeaponScreen.Instance.isSetUp) UpgradeWeaponScreen.Instance.SetUp();
+                    if (UpgradeWeaponScreen.Instance.isOpenning()) return;
                     UpgradeWeaponScreen.Instance.DoOpen();
-                }
-            }
-
-            if (temp == Keys.S && !checkKey.ContainsValue(true))
-            {
-                if (!ShopItemScreen.Instance.isSetUp)
-                    ShopItemScreen.Instance.SetUp();
-                if (!ShopItemScreen.Instance.isOpenning())
-                {
-                    GameUI.Instance.gameTimer.Stop();
+                    break;
+                case Keys.S:
+                    if (!ShopItemScreen.Instance.isSetUp) ShopItemScreen.Instance.SetUp();
+                    if (ShopItemScreen.Instance.isOpenning()) return;
                     ShopItemScreen.Instance.DoOpen();
-                }
-            }
-
-            if (temp == Keys.I && !checkKey.ContainsValue(true))
-            {
-                if (!InventoryScreen.Instance.isSetUp)
-                    InventoryScreen.Instance.SetUp();
-                if (!InventoryScreen.Instance.isOpenning())
-                {
-                    GameUI.Instance.gameTimer.Stop();
+                    break;
+                case Keys.I:
+                    if (!InventoryScreen.Instance.isSetUp) InventoryScreen.Instance.SetUp();
+                    if (InventoryScreen.Instance.isOpenning()) return;
                     InventoryScreen.Instance.DoOpen();
-                }
+                    break;
+                case Keys.Escape:
+                    if (PauseScreen.Instance.isOpenning()) return;
+                    PauseScreen.Instance.DoOpen();
+                    break;
+                default:
+                    return;
             }
 
-            if (temp == Keys.Escape && !checkKey.ContainsValue(true))
-            {
-                if (!PauseScreen.Instance.isOpenning())
-                {
-                    GameUI.Instance.gameTimer.Stop();
-                    PauseScreen.Instance.DoOpen();
-                }
-            }
+            GameUI.Instance.gameTimer.Stop();
         }
 
         private void Player_KeyUp(object sender, KeyEventArgs e)
         {
-            bool pressed = false;
-            var temp = e.KeyCode;
-            if (isDead)
-            {
-                return;
-            }
+            if (isDead) return;
 
-            if (temp == Keys.Left)
+            var key = e.KeyCode;
+            switch (key)
             {
-                HandleKeyUp(temp, Direction.Left);
-            }
-            
-            if (temp == Keys.Right)
-            {
-                HandleKeyUp(temp, Direction.Right);
-            }
-
-            if (temp == Keys.Up)
-            {
-                HandleKeyUp(temp, Direction.Back);
-            }
-
-            if (temp == Keys.Down)
-            {
-                HandleKeyUp(temp, Direction.Front);
-            }
-
-            if (temp == Keys.A)
-            {
-                isAttacking = false;
-                currentFrame = 0;
-                if (currentImage != entityImages[$"{direction}Idle"])
-                {
-                    SetPlayerIdleImage(direction);
-                }
+                case Keys.Left:
+                    HandleKeyUp(key, Direction.Left);
+                    break;
+                case Keys.Right:
+                    HandleKeyUp(key, Direction.Right);
+                    break;
+                case Keys.Up:
+                    HandleKeyUp(key, Direction.Back);
+                    break;
+                case Keys.Down:
+                    HandleKeyUp(key, Direction.Front);
+                    break;
+                case Keys.A:
+                    isAttacking = false;
+                    currentFrame = 0;
+                    if (currentImage != entityImages[$"{direction}Idle"])
+                    {
+                        SetPlayerIdleImage(direction);
+                    }
+                    break;
             }
         }
 
@@ -298,12 +245,19 @@ namespace _2DPixelShooterGame.GameScripts
 
         private void Player_Update(object sender, ElapsedEventArgs e)
         {
-            UpdateImageAnimator();
-            UpdatePlayerCoordination();
-            CheckDead();
-        }
+            if (isDead) return;
 
-        //UI
+            ImageAnimator.UpdateFrames(currentImage);
+            UpdatePlayerCoordination();
+
+            if (hp <= 0)
+            {
+                isZeroHp = true;
+                SetPlayerDeadImage(direction);
+                PlayerDead();
+            }
+        }
+        
         private Rectangle PlayerHPBar(int type)
         {
             if (type == 1)
@@ -316,50 +270,23 @@ namespace _2DPixelShooterGame.GameScripts
                 return new Rectangle(Position.X, Position.Y - currentImage.Height / 2, currentImage.Width, 5);
             }
         }
+        
+        public int GetAmmo() => Ammo;
 
-        //getters
+        public int GetGold() => Gold;
 
-        public int GetAmmo()
-        {
-            return Ammo;
-        }
+        public string GetPlayerID() => Player_ID;
 
-        public int GetGold()
-        {
-            return Gold;
-        }
+        public string GetPlayerName() => DatabaseController.Instance.GetPlayerName(Player_ID);
 
-        public string GetPlayerID()
-        {
-            return Player_ID;
-        }
+        public string GetPlayerCreatedAt() => DatabaseController.Instance.GetPlayerCreateTime(Player_ID);
 
-        public string GetPlayerName()
-        {
-            return DatabaseController.Instance.GetPlayerName(Player_ID);
-        }
+        public string GetWeaponID() => Weapon_ID;
 
-        public string GetPlayerCreatedAt()
-        {
-            return DatabaseController.Instance.GetPlayerCreateTime(Player_ID);
-        }
+        public string GetWeaponName() => Weapon_Name;
 
-        public string GetWeaponID()
-        {
-            return Weapon_ID;
-        }
-
-        public string GetWeaponName()
-        {
-            return Weapon_Name;
-        }
-
-        public int GetWeaponDamage()
-        {
-            return DatabaseController.Instance.GetWeaponDamage(Weapon_ID);
-        }
-
-        //Behaviours
+        public int GetWeaponDamage() => DatabaseController.Instance.GetWeaponDamage(Weapon_ID);
+        
         public void GainTemporarySpeedBoost()
         {
             speed++;
@@ -367,42 +294,32 @@ namespace _2DPixelShooterGame.GameScripts
 
         private void PlayerDead()
         {
-            if (isZeroHp)
+            FrameDimension dimensions = new FrameDimension(currentImage.FrameDimensionsList[0]);
+            totalFrame = currentImage.GetFrameCount(dimensions);
+            if (currentFrame < totalFrame)
             {
-                if (isDead == false)
+                currentImage.SelectActiveFrame(dimensions, (int)currentFrame);
+                countToDelay++;
+                if (countToDelay > 5)
                 {
-                    FrameDimension dimensions = new FrameDimension(currentImage.FrameDimensionsList[0]);
-                    totalFrame = currentImage.GetFrameCount(dimensions);
-                    if (currentFrame < totalFrame)
-                    {
-                        currentImage.SelectActiveFrame(dimensions, (int)currentFrame);
-                        countToDelay++;
-                        if (countToDelay > 5)
-                        {
-                            currentFrame += 1;
-                            countToDelay = 0;
-                        }
-                    }
-
-                    if (currentFrame == totalFrame)
-                    {
-                        countToDelay++;
-                        if (countToDelay > delayThreshold)
-                        {
-                            isDead = true;
-                            ClearData();
-                            GameUI.Instance.gameTimer.Stop();
-                            GameManager.Instance.mobWave.ClearMobs();
-                            if (!FailScreen.Instance.isOpen())
-                            {
-                                FailScreen.Instance.DoOpen();
-                            }
-
-                            countToDelay = 0;
-                        }
-                    }
+                    currentFrame += 1;
+                    countToDelay = 0;
                 }
             }
+
+            if (currentFrame != totalFrame) return;
+            countToDelay++;
+            if (countToDelay <= delayThreshold) return;
+            isDead = true;
+            ClearData();
+            GameUI.Instance.gameTimer.Stop();
+            GameManager.Instance.mobWave.ClearMobs();
+            if (!FailScreen.Instance.isOpen())
+            {
+                FailScreen.Instance.DoOpen();
+            }
+
+            countToDelay = 0;
         }
 
         public void ClearData()
@@ -411,54 +328,23 @@ namespace _2DPixelShooterGame.GameScripts
             GameWindow.Current.KeyUp -= Player_KeyUp;
             GameUI.Instance.gameCanvas.Paint -= Player_Paint;
             GameUI.Instance.gameTimer.Elapsed -= Player_Update;
-            //playerImages.Clear();
-        }
-
-
-        private void UpdateImageAnimator()
-        {
-            if (!isDead)
-            {
-                ImageAnimator.UpdateFrames(currentImage);
-            }
         }
 
         private void UpdatePlayerCoordination()
         {
-            if (!isZeroHp)
-            {
-                if (goLeft)
-                {
-                    if (Position.X > 0)
-                    {
-                        Position.X -= speed;
-                    }
-                }
+            if (isZeroHp) return;
 
-                if (goRight)
-                {
-                    if (Position.X + currentImage.Width < 1024)
-                    {
-                        Position.X += speed;
-                    }
-                }
+            if (goLeft && Position.X > 0)
+                Position.X -= speed;
 
-                if (goUp)
-                {
-                    if (Position.Y > 0)
-                    {
-                        Position.Y -= speed;
-                    }
-                }
+            if (goRight && Position.X + currentImage.Width < 1024)
+                Position.X += speed;
 
-                if (goDown)
-                {
-                    if (Position.Y + currentImage.Height < 600)
-                    {
-                        Position.Y += speed;
-                    }
-                }
-            }
+            if (goUp && Position.Y > 0)
+                Position.Y -= speed;
+
+            if (goDown && Position.Y + currentImage.Height < 600)
+                Position.Y += speed;
         }
 
         public void UpdatePlayerStats()
@@ -466,28 +352,16 @@ namespace _2DPixelShooterGame.GameScripts
             var tb = DatabaseController.Instance.DataSet.Tables["PLAYERS"];
             tb.PrimaryKey = new DataColumn[] { tb.Columns["PLAYER_ID"] };
             DataRow row = tb.Rows.Find(Player_ID);
-            if (row != null)
-            {
-                this.hp = (int)row["HP"];
-                this.Gold = (int)row["Gold"];
-                this.Ammo = (int)row["Ammo"];
-            }
+            if (row == null) return;
+            this.hp = (int)row["HP"];
+            this.Gold = (int)row["Gold"];
+            this.Ammo = (int)row["Ammo"];
         }
 
         public void UpdatePlayerWeapon()
         {
             this.Weapon_ID = DatabaseController.Instance.GetCurrentWeaponID(Player_ID);
             this.Weapon_Name = DatabaseController.Instance.GetWeaponName(Weapon_ID);
-        }
-
-        public void CheckDead()
-        {
-            if (hp <= 0)
-            {
-                isZeroHp = true;
-                SetPlayerDeadImage(direction);
-                PlayerDead();
-            }
         }
     }
 }
