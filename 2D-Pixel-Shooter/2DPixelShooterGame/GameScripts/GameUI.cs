@@ -62,11 +62,11 @@ namespace _2DPixelShooterGame.GameScripts
         private void SetGameUIPanel()
         {
             gameUI_Panel.Dock = DockStyle.Fill;
-            GameInit.Instance.gW.Controls.Add(gameUI_Panel);
+            GameWindow.Current.Controls.Add(gameUI_Panel);
         }
         private void SetGameCanvas()
         {
-            gameCanvas.Size = GameInit.Instance.gW.Size;
+            gameCanvas.Size = GameWindow.Current.Size;
             gameCanvas.BackgroundImage = AssetsLoader.GetAsset(AssetType.Maps, GameManager.Instance.Map_Name);
             gameUI_Panel.Controls.Add(gameCanvas);
         }

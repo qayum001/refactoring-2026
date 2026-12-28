@@ -121,8 +121,8 @@ namespace _2DPixelShooterGame.GameScripts
 
         private void SetEvents()
         {
-            GameInit.Instance.gW.KeyDown += Player_KeyDown;
-            GameInit.Instance.gW.KeyUp += Player_KeyUp;
+            GameWindow.Current.KeyDown += Player_KeyDown;
+            GameWindow.Current.KeyUp += Player_KeyUp;
             GameUI.Instance.gameCanvas.Paint += Player_Paint;
             GameUI.Instance.gameTimer.Elapsed += Player_Update;
         }
@@ -412,8 +412,8 @@ namespace _2DPixelShooterGame.GameScripts
 
         public void ClearData()
         {
-            GameInit.Instance.gW.KeyDown -= Player_KeyDown;
-            GameInit.Instance.gW.KeyUp -= Player_KeyUp;
+            GameWindow.Current.KeyDown -= Player_KeyDown;
+            GameWindow.Current.KeyUp -= Player_KeyUp;
             GameUI.Instance.gameCanvas.Paint -= Player_Paint;
             GameUI.Instance.gameTimer.Elapsed -= Player_Update;
             //playerImages.Clear();

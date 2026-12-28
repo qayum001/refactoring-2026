@@ -91,8 +91,8 @@ namespace _2DPixelShooterGame.OtherScripts
             form.FormBorderStyle = FormBorderStyle.None;
             form.BackColor = Color.Black;
             form.Opacity = 0.5d;
-            form.Size = GameInit.Instance.gW.Size;
-            form.Location = GameInit.Instance.gW.Location;
+            form.Size = GameWindow.Current.Size;
+            form.Location = GameWindow.Current.Location;
             form.ShowInTaskbar = false;
             return form;
         }

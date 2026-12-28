@@ -54,7 +54,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
             WelcomeScreenPanel.Dock = DockStyle.Fill;
             WelcomeScreenPanel.BackgroundImage = AssetsLoader.GetAsset(AssetType.Backgrounds, "GameBG");
             WelcomeScreenPanel.BackgroundImageLayout = ImageLayout.Stretch;
-            GameInit.Instance.gW.Controls.Add(WelcomeScreenPanel);
+            GameWindow.Current.Controls.Add(WelcomeScreenPanel);
         }
         private void SetWelcomeScreenUI()
         {

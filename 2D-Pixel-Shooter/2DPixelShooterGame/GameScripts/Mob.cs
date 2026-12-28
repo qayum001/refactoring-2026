@@ -65,7 +65,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             GameUI.Instance.gameCanvas.Paint += Mob_Paint;
             GameUI.Instance.gameTimer.Elapsed += Mob_Update;
-            GameInit.Instance.gW.KeyDown += Mob_KeyDown;
+            GameWindow.Current.KeyDown += Mob_KeyDown;
         }
         //Events
         private void Mob_Paint(object sender, PaintEventArgs e)
@@ -257,7 +257,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             GameUI.Instance.gameCanvas.Paint -= Mob_Paint;
             GameUI.Instance.gameTimer.Elapsed -= Mob_Update;
-            GameInit.Instance.gW.KeyDown -= Mob_KeyDown;
+            GameWindow.Current.KeyDown -= Mob_KeyDown;
             entityImages.Clear();
             currentImage.Dispose();
         }
