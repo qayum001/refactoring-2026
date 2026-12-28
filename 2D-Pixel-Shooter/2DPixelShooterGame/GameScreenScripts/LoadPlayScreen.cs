@@ -161,7 +161,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
                         row.Cells[2].Value.ToString(),
                         row.Cells[3].Value.ToString(),
                         Convert.ToInt32(row.Cells[4].Value),
-                        Convert.ToInt32(row.Cells[5].Value),
+                        (GameDifficulty)Convert.ToInt32(row.Cells[5].Value),
                         char.Parse(row.Cells[6].Value.ToString()),
                         Convert.ToInt32(row.Cells[7].Value) + 1
                         );

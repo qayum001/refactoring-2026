@@ -1,4 +1,5 @@
-﻿using _2DPixelShooterGame.OtherScripts;
+﻿using _2DPixelShooterGame.GameScripts;
+using _2DPixelShooterGame.OtherScripts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,7 @@ namespace _2DPixelShooterGame.GameScreenScripts
         private Label Hard;
         private PictureBox Exit;
 
-        public int GameMode { get; private set; } = 1;
+        public GameDifficulty GameMode { get; private set; } = GameDifficulty.Easy;
         public bool isSetUp = false;
         public static SettingsScreen Instance
         {
@@ -115,27 +116,27 @@ namespace _2DPixelShooterGame.GameScreenScripts
         }
         private void Easy_MouseDown(object sender, EventArgs e)
         {
-            this.GameMode = 1;
+            this.GameMode = GameDifficulty.Easy;
             SettingModal.Invalidate();
         }
         private void Medium_MouseDown(object sender, MouseEventArgs e)
         {
-            this.GameMode = 2;
+            this.GameMode = GameDifficulty.Medium;
             SettingModal.Invalidate();
         }
         private void Hard_MouseDown(object sender, MouseEventArgs e)
         {
-            this.GameMode = 3;
+            this.GameMode = GameDifficulty.Hard;
             SettingModal.Invalidate();
         }
         private void SettingsModal_Invalidated(object sender, InvalidateEventArgs e)
         {
-            Easy.ForeColor = GameMode == 1 ? Color.IndianRed : Color.White;
-            Easy.Location = new Point(GameMode == 1 ? 50 + 30 : 50, Easy.Location.Y);
-            Medium.ForeColor = GameMode == 2 ? Color.IndianRed : Color.White;
-            Medium.Location = new Point(GameMode == 2 ? 50 + 30 : 50, Medium.Location.Y);
-            Hard.ForeColor = GameMode == 3 ? Color.IndianRed : Color.White;
-            Hard.Location = new Point(GameMode == 3 ? 50 + 30 : 50, Hard.Location.Y);
+            Easy.ForeColor = GameMode == GameDifficulty.Easy ? Color.IndianRed : Color.White;
+            Easy.Location = new Point(GameMode == GameDifficulty.Easy ? 50 + 30 : 50, Easy.Location.Y);
+            Medium.ForeColor = GameMode == GameDifficulty.Medium ? Color.IndianRed : Color.White;
+            Medium.Location = new Point(GameMode == GameDifficulty.Medium ? 50 + 30 : 50, Medium.Location.Y);
+            Hard.ForeColor = GameMode == GameDifficulty.Hard ? Color.IndianRed : Color.White;
+            Hard.Location = new Point(GameMode == GameDifficulty.Hard ? 50 + 30 : 50, Hard.Location.Y);
         }
         //Behaviours
         public void DoOpen()

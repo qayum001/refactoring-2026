@@ -42,7 +42,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public void Add(int count, int Stage)
         {
-            var gamemode = SettingsScreen.Instance.GameMode;
+            var gamemode = (int)SettingsScreen.Instance.GameMode;
             for (int i = 0; i < count; i++)
             {
                 mobs.Add(new Mob("Zombie", rdn.Next(0, 800), rdn.Next(100, 500), 20 + Stage, gamemode, gamemode, rdn.Next(10, 21)));

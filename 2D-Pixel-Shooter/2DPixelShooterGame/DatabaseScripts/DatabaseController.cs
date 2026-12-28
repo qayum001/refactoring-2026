@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using _2DPixelShooterGame.GameScripts;
 using System.Data.SQLite;
 namespace _2DPixelShooterGame.DatabaseScripts
 {
@@ -266,7 +267,7 @@ namespace _2DPixelShooterGame.DatabaseScripts
             return "";
         }
         //Play
-        public void UpdatePlayData(string PID, string MID, int STAGE, int DIFFICULTY, char ISVICTORY, int ATTEMPT)
+        public void UpdatePlayData(string PID, string MID, int STAGE, GameDifficulty DIFFICULTY, char ISVICTORY, int ATTEMPT)
         {
             string cmd = "UPDATE PLAY SET STAGE=@STAGE, DIFFICULTY=@DIFF, ISVICTORY=@RES, ATTEMPT =@ATTEMPT WHERE PLAYER_ID = @PID;\n" +
                 "INSERT INTO PLAY SELECT @PID,@MID,@STAGE,@DIFF,@RES,@ATTEMPT WHERE changes() = 0;";
@@ -274,7 +275,7 @@ namespace _2DPixelShooterGame.DatabaseScripts
             sqlCMD.Parameters.Add("@PID", DbType.String).Value = PID;
             sqlCMD.Parameters.Add("@MID", DbType.String).Value = MID;
             sqlCMD.Parameters.Add("@STAGE", DbType.Int32).Value = STAGE;
-            sqlCMD.Parameters.Add("@DIFF", DbType.Int32).Value = DIFFICULTY;
+            sqlCMD.Parameters.Add("@DIFF", DbType.Int32).Value = (int)DIFFICULTY;
             sqlCMD.Parameters.Add("@RES", DbType.String).Value = ISVICTORY;
             sqlCMD.Parameters.Add("@ATTEMPT", DbType.Int32).Value = ATTEMPT;
             sqlCMD.ExecuteNonQuery();

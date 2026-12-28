@@ -21,7 +21,7 @@ namespace _2DPixelShooterGame.GameScripts
 
         public string Map_Name;
         public int Stage;
-        public int Difficulty;
+        public GameDifficulty Difficulty;
         public char isVictory;
         public int Attempt;
         
@@ -84,7 +84,7 @@ namespace _2DPixelShooterGame.GameScripts
             Player.InitInstance(Player_ID);
             SetSpawner();
         }
-        public void PlayGameAgain(string PID, string MID, int STAGE, int DIFFICULTY, char ISVICTORY, int ATTEMPT)
+        public void PlayGameAgain(string PID, string MID, int STAGE, GameDifficulty DIFFICULTY, char ISVICTORY, int ATTEMPT)
         {
             this.Player_ID = PID;
             this.Map_ID = MID;
@@ -110,12 +110,12 @@ namespace _2DPixelShooterGame.GameScripts
             if (mobWave == null)
             {
                 mobWave = new MobWave();
-                mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
+                mobWave.Add(5 + Stage + (int)SettingsScreen.Instance.GameMode, Stage);
             }
             
             if (mobWave.isCleared)
             {
-                mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
+                mobWave.Add(5 + Stage + (int)SettingsScreen.Instance.GameMode, Stage);
                 mobWave.isCleared = false;
             }
             
@@ -132,7 +132,7 @@ namespace _2DPixelShooterGame.GameScripts
         private void MoveToTheNextStage()
         {
             Stage++;
-            mobWave.Add(5 + Stage + SettingsScreen.Instance.GameMode, Stage);
+            mobWave.Add(5 + Stage + (int)SettingsScreen.Instance.GameMode, Stage);
             DatabaseController.Instance.UpdatePlayStage(Player_ID, Map_ID, Stage);
         }
 
