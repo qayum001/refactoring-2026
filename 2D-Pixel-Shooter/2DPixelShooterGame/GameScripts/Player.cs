@@ -52,7 +52,7 @@ namespace _2DPixelShooterGame.GameScripts
         private void SetUpPlayer()
         {
             InitPlayerData();
-            SetPlayerIdleImage(0);
+            SetPlayerIdleImage(Direction.Front);
             SetEvents();
             InventoryScreen.Instance.ResetUI();
             UpgradeWeaponScreen.Instance.ResetUI();
@@ -75,44 +75,44 @@ namespace _2DPixelShooterGame.GameScripts
             Gold = int.Parse(PlayerInfo[4]);
         }
 
-        private void SetPlayerIdleImage(int direct)
+        private void SetPlayerIdleImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Idle"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Idle"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
         }
 
-        private void SetPlayerMoveImage(int direct)
+        private void SetPlayerMoveImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Walk"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Walk"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
         }
 
-        private void SetPlayerAttackImage(int direct, string Weapon_Name)
+        private void SetPlayerAttackImage(Direction direct, string Weapon_Name)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + Weapon_Name];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}{Weapon_Name}"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
             isAttacking = true;
         }
 
-        private void SetPlayerDeadImage(int direct)
+        private void SetPlayerDeadImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Death"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Death"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
         }
 
-        private void SetMovementProperties(int direct, bool pressed)
+        private void SetMovementProperties(Direction direct, bool pressed)
         {
-            this.directNum = direct;
+            this.direction = direct;
             switch (direct)
             {
-                case 0: goDown = pressed; break;
-                case 1: goUp = pressed; break;
-                case 2: goRight = pressed; break;
-                case 3: goLeft = pressed; break;
+                case Direction.Front: goDown = pressed; break;
+                case Direction.Back: goUp = pressed; break;
+                case Direction.Right: goRight = pressed; break;
+                case Direction.Left: goLeft = pressed; break;
 
             }
 
@@ -141,9 +141,9 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 if (currentImage != entityImages["LeftWalk"])
                 {
-                    SetMovementProperties(3, pressed);
+                    SetMovementProperties(Direction.Left, pressed);
                     checkKey[temp] = true;
-                    SetPlayerMoveImage(directNum);
+                    SetPlayerMoveImage(direction);
                 }
             }
 
@@ -151,9 +151,9 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 if (currentImage != entityImages["RightWalk"])
                 {
-                    SetMovementProperties(2, pressed);
+                    SetMovementProperties(Direction.Right, pressed);
                     checkKey[temp] = true;
-                    SetPlayerMoveImage(directNum);
+                    SetPlayerMoveImage(direction);
                 }
             }
 
@@ -161,9 +161,9 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 if (currentImage != entityImages["BackWalk"])
                 {
-                    SetMovementProperties(1, pressed);
+                    SetMovementProperties(Direction.Back, pressed);
                     checkKey[temp] = true;
-                    SetPlayerMoveImage(directNum);
+                    SetPlayerMoveImage(direction);
                 }
             }
 
@@ -171,17 +171,17 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 if (currentImage != entityImages["FrontWalk"])
                 {
-                    SetMovementProperties(0, pressed);
+                    SetMovementProperties(Direction.Front, pressed);
                     checkKey[temp] = true;
-                    SetPlayerMoveImage(directNum);
+                    SetPlayerMoveImage(direction);
                 }
             }
 
             if (temp == Keys.A)
             {
-                if (currentImage != entityImages[ConvertIntToDirectString(directNum) + GetWeaponName()])
+                if (currentImage != entityImages[$"{direction}{GetWeaponName()}"])
                 {
-                    SetPlayerAttackImage(directNum, GetWeaponName());
+                    SetPlayerAttackImage(direction, GetWeaponName());
                     if (!GetWeaponName().Equals("Knife"))
                     {
                         if (Ammo > 0)
@@ -248,42 +248,41 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Left)
             {
-                HandleKeyUp(temp, 3);
+                HandleKeyUp(temp, Direction.Left);
             }
             
             if (temp == Keys.Right)
             {
-                HandleKeyUp(temp, 2);
+                HandleKeyUp(temp, Direction.Right);
             }
 
             if (temp == Keys.Up)
             {
-                HandleKeyUp(temp, 1);
+                HandleKeyUp(temp, Direction.Back);
             }
 
             if (temp == Keys.Down)
             {
-                HandleKeyUp(temp, 0);
+                HandleKeyUp(temp, Direction.Front);
             }
 
             if (temp == Keys.A)
             {
                 isAttacking = false;
                 currentFrame = 0;
-                if (currentImage != entityImages[ConvertIntToDirectString(directNum) + "Idle"])
+                if (currentImage != entityImages[$"{direction}Idle"])
                 {
-                    SetPlayerIdleImage(directNum);
+                    SetPlayerIdleImage(direction);
                 }
             }
         }
 
-        private void HandleKeyUp(Keys temp, int direction)
+        private void HandleKeyUp(Keys temp, Direction dir)
         {
-            bool pressed;
-            SetMovementProperties(direction, false);
+            SetMovementProperties(dir, false);
             checkKey[temp] = false;
             if (!checkKey.ContainsValue(true))
-                SetPlayerIdleImage(directNum);
+                SetPlayerIdleImage(direction);
         }
 
         private void Player_Paint(object sender, PaintEventArgs e)
@@ -319,10 +318,6 @@ namespace _2DPixelShooterGame.GameScripts
         }
 
         //getters
-        public int GetDirectNum()
-        {
-            return directNum;
-        }
 
         public int GetAmmo()
         {
@@ -490,7 +485,7 @@ namespace _2DPixelShooterGame.GameScripts
             if (hp <= 0)
             {
                 isZeroHp = true;
-                SetPlayerDeadImage(directNum);
+                SetPlayerDeadImage(direction);
                 PlayerDead();
             }
         }

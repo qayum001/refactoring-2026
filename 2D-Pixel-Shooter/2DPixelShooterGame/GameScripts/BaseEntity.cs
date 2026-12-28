@@ -6,7 +6,7 @@ public class BaseEntity
 {
     protected int hp;
     protected int speed;
-    protected int directNum;
+    protected Direction direction;
     protected Point Position; 
     protected bool goUp, goDown, goLeft, goRight;
     protected int totalFrame = 0;
@@ -18,17 +18,7 @@ public class BaseEntity
     protected Image currentImage;
     protected Dictionary<string, Image> entityImages;
     
-    protected static string ConvertIntToDirectString(int direct)
-    {
-        return direct switch
-        {
-            0 => "Front",
-            1 => "Back",
-            2 => "Right",
-            3 => "Left",
-            _ => "Unknow"
-        };
-    }
+    public Direction GetDirection() => direction;
     
     public Point GetCoordination()
     {

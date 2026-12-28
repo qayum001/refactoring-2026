@@ -31,7 +31,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             delayThreshold = 30;
             entityImages = AssetsLoader.LoadGOMob(Name);
-            SetMobMoveImage(0);
+            SetMobMoveImage(Direction.Front);
             SetEvents();
         }
         public virtual void SetUpStats(int x, int y, int hp, int strength, int speed)
@@ -42,23 +42,23 @@ namespace _2DPixelShooterGame.GameScripts
             Position.X = x;
             Position.Y = y;
         }
-        private void SetMobMoveImage(int direct)
+        private void SetMobMoveImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Walk"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Walk"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
         }
-        private void SetMobAttackImage(int direct)
+        private void SetMobAttackImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Attack"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Attack"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
             isAttacking = true;
         }
-        private void SetMobDeadImage(int direct)
+        private void SetMobDeadImage(Direction direct)
         {
-            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Death"];
-            this.directNum = direct;
+            this.currentImage = entityImages[$"{direct}Death"];
+            this.direction = direct;
             AnimateCurrentImageFrame();
         }
         private void SetEvents()
@@ -115,25 +115,25 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (goDown && currentImage != entityImages["FrontWalk"])
             {
-                SetMobMoveImage(0);
+                SetMobMoveImage(Direction.Front);
             }
             if (goUp && currentImage != entityImages["BackWalk"])
             {
-                SetMobMoveImage(1);
+                SetMobMoveImage(Direction.Back);
             }
             if (goLeft && currentImage != entityImages["LeftWalk"])
             {
-                SetMobMoveImage(3);
+                SetMobMoveImage(Direction.Left);
             }
             if (goRight && currentImage != entityImages["RightWalk"])
             {
-                SetMobMoveImage(2);
+                SetMobMoveImage(Direction.Right);
             }
         }
         public virtual void MobAttack()
         {
-            if (isAttacking && currentImage != entityImages[ConvertIntToDirectString(directNum) + "Attack"])
-                SetMobAttackImage(directNum);
+            if (isAttacking && currentImage != entityImages[$"{direction}Attack"])
+                SetMobAttackImage(direction);
         }
         public void MobDead()
         {
@@ -289,7 +289,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (isZeroHp && !isDead)
             {
-                SetMobDeadImage(directNum);
+                SetMobDeadImage(direction);
                 MobDead();
             }
         }

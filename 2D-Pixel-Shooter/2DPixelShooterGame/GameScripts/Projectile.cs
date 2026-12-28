@@ -13,7 +13,7 @@ namespace _2DPixelShooterGame.GameScripts
     {
         private int Speed = 3;
         private dynamic shooterObject;
-        private int directNum;
+        private Direction direction;
         private Point projectileXY = new Point(0, 0);
 
 
@@ -41,33 +41,33 @@ namespace _2DPixelShooterGame.GameScripts
         }
         private void SetProjectileImage()
         {
-            this.directNum = shooterObject.GetDirectNum();
-            currentImage = projectileImages[ConvertIntToDirectString(directNum) + shooterObject.GetWeaponName()];
+            this.direction = shooterObject.GetDirection();
+            currentImage = projectileImages[$"{direction}{shooterObject.GetWeaponName()}"];
 
         }
         private void SetProjectileCoordination()
         {
-            switch (shooterObject.GetDirectNum())
+            switch (direction)
             {
-                case 0:
+                case Direction.Front:
                     {
                         projectileXY.X = shooterObject.GetCoordination().X + currentImage.Width / 2;
                         projectileXY.Y = shooterObject.GetCoordination().Y + currentImage.Height * 3 / 2;
                         break;
                     }
-                case 1:
+                case Direction.Back:
                     {
                         projectileXY.X = shooterObject.GetCoordination().X + currentImage.Width / 2;
                         projectileXY.Y = shooterObject.GetCoordination().Y - currentImage.Height * 3 / 2;
                         break;
                     }
-                case 2:
+                case Direction.Right:
                     {
                         projectileXY.X = shooterObject.GetCoordination().X + currentImage.Width * 2;
                         projectileXY.Y = shooterObject.GetCoordination().Y + currentImage.Height / 2;
                         break;
                     }
-                case 3:
+                case Direction.Left:
                     {
                         projectileXY.X = shooterObject.GetCoordination().X - currentImage.Width * 3 / 2;
                         projectileXY.Y = shooterObject.GetCoordination().Y + currentImage.Height / 2;
@@ -93,23 +93,6 @@ namespace _2DPixelShooterGame.GameScripts
             if (!isDispose)
             {
                 DetectCollision();
-            }
-        }
-        //Convert
-        private string ConvertIntToDirectString(int direct)
-        {
-            switch (direct)
-            {
-                case 0:
-                    return "Front";
-                case 1:
-                    return "Back";
-                case 2:
-                    return "Right";
-                case 3:
-                    return "Left";
-                default:
-                    return "Unknow";
             }
         }
         //getters
@@ -181,12 +164,12 @@ namespace _2DPixelShooterGame.GameScripts
                     ClearData();
                 }
             }
-            switch (this.directNum)
+            switch (this.direction)
             {
-                case 0: projectileXY.Y += Speed; break;
-                case 1: projectileXY.Y -= Speed; break;
-                case 2: projectileXY.X += Speed; break;
-                case 3: projectileXY.X -= Speed; break;
+                case Direction.Front: projectileXY.Y += Speed; break;
+                case Direction.Back: projectileXY.Y -= Speed; break;
+                case Direction.Right: projectileXY.X += Speed; break;
+                case Direction.Left: projectileXY.X -= Speed; break;
             }
         }
         private void ClearData()

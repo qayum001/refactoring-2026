@@ -48,17 +48,17 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()))
             {
-                if (directNum != 0 || directNum != 1)
+                if (direction != Direction.Front || direction != Direction.Back)
                 {
-                    directNum = Position.Y > GameManager.P.GetCoordination().Y ? 1 : 0;
+                    direction = Position.Y > GameManager.P.GetCoordination().Y ? Direction.Back : Direction.Front;
                 }
                 isAttacking = true;
             }
             else if (AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()))
             {
-                if (directNum != 2 || directNum != 3)
+                if (direction != Direction.Right || direction != Direction.Left)
                 {
-                    directNum = Position.X > GameManager.P.GetCoordination().X ? 3 : 2;
+                    direction = Position.X > GameManager.P.GetCoordination().X ? Direction.Left : Direction.Right;
                 }
                 isAttacking = true;
             }
@@ -75,7 +75,7 @@ namespace _2DPixelShooterGame.GameScripts
                 {
                     if (!AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y > Position.Y)
                     {
-                        directNum = 0;
+                        direction = Direction.Front;
                         Position.Y += speed;
                         goDown = true;
                         goUp = false;
@@ -84,7 +84,7 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     if (!AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X > Position.X)
                     {
-                        directNum = 2;
+                        direction = Direction.Right;
                         Position.X += speed;
                         goRight = true;
                         goLeft = false;
@@ -93,7 +93,7 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     if (!AttackRangeX().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y < Position.Y)
                     {
-                        directNum = 1;
+                        direction = Direction.Back;
                         Position.Y -= speed;
                         goUp = true;
                         goDown = false;
@@ -102,7 +102,7 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     if (!AttackRangeY().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X < Position.X)
                     {
-                        directNum = 3;
+                        direction = Direction.Left;
                         Position.X -= speed;
                         goLeft = true;
                         goRight = false;
@@ -113,7 +113,7 @@ namespace _2DPixelShooterGame.GameScripts
                 if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y < Position.Y)
                 {
                     Position.Y += speed;
-                    directNum = 0;
+                    direction = Direction.Front;
                     goDown = true;
                     goUp = false;
                     goLeft = false;
@@ -122,7 +122,7 @@ namespace _2DPixelShooterGame.GameScripts
                 if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().Y > Position.Y)
                 {
                     Position.Y -= speed;
-                    directNum = 1;
+                    direction = Direction.Back;
                     goUp = true;
                     goDown = false;
                     goLeft = false;
@@ -133,7 +133,7 @@ namespace _2DPixelShooterGame.GameScripts
                 if (DodgeBox().IntersectsWith(GameManager.P.GetHitBox()) && GameManager.P.GetCoordination().X < Position.X)
                 {
                     Position.X += speed;
-                    directNum = 2;
+                    direction = Direction.Right;
                     goRight = true;
                     goLeft = false;
                     goDown = false;
