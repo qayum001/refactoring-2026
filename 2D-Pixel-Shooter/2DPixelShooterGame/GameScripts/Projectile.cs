@@ -130,7 +130,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             foreach (var m in GameManager.Instance.mobWave.Mobs)
             {
-                if (GetHitBox().IntersectsWith(m.GetHitBox()) && !isHitMob && !m.IsMobDead())
+                if (GetHitBox().IntersectsWith(m.GetHitBox()) && !isHitMob && !m.IsDead())
                 {
                     if (!isDispose)
                     {
@@ -144,7 +144,7 @@ namespace _2DPixelShooterGame.GameScripts
             }
             if (shooterObject?.GetType().ToString() != "Player")
             {
-                if (GetHitBox().IntersectsWith(GameManager.P.GetHitBox()) && !GameManager.P.IsPlayerDead() && !isHitPlayer)
+                if (GetHitBox().IntersectsWith(GameManager.P.GetHitBox()) && !GameManager.P.IsDead() && !isHitPlayer)
                 {
                     if (!isDispose)
                     {
@@ -153,13 +153,13 @@ namespace _2DPixelShooterGame.GameScripts
                     }
                     isHitPlayer = true;
                     var PID = GameManager.P.GetPlayerID();
-                    if (GameManager.P.GetHP() >= damageAmount)
+                    if (GameManager.P.GetHp() >= damageAmount)
                     {
                         DatabaseController.Instance.UpdatePlayerHP(PID, -damageAmount);
                     }
                     else
                     {
-                        DatabaseController.Instance.UpdatePlayerHP(PID, -GameManager.P.GetHP());
+                        DatabaseController.Instance.UpdatePlayerHP(PID, -GameManager.P.GetHp());
                     }
                     GameManager.P.UpdatePlayerStats();
                 }

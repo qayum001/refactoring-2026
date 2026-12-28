@@ -17,9 +17,6 @@ namespace _2DPixelShooterGame.GameScripts
         private int MAXHP;
         
         protected int goldBonus;
-
-        protected Image currentImage;
-        protected Dictionary<string, Image> mobImages;
         
         protected Mob(string name, int x, int y, int hp, int strength, int speed, int gold)
         {
@@ -33,7 +30,7 @@ namespace _2DPixelShooterGame.GameScripts
         public void SetUp()
         {
             delayThreshold = 30;
-            mobImages = AssetsLoader.Instance.LoadGOMob(Name);
+            entityImages = AssetsLoader.Instance.LoadGOMob(Name);
             SetMobMoveImage(0);
             SetEvents();
         }
@@ -47,20 +44,20 @@ namespace _2DPixelShooterGame.GameScripts
         }
         private void SetMobMoveImage(int direct)
         {
-            this.currentImage = mobImages[ConvertIntToDirectString(direct) + "Walk"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Walk"];
             this.directNum = direct;
             AnimateCurrentImageFrame();
         }
         private void SetMobAttackImage(int direct)
         {
-            this.currentImage = mobImages[ConvertIntToDirectString(direct) + "Attack"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Attack"];
             this.directNum = direct;
             AnimateCurrentImageFrame();
             isAttacking = true;
         }
         private void SetMobDeadImage(int direct)
         {
-            this.currentImage = mobImages[ConvertIntToDirectString(direct) + "Death"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Death"];
             this.directNum = direct;
             AnimateCurrentImageFrame();
         }
@@ -113,75 +110,29 @@ namespace _2DPixelShooterGame.GameScripts
                 return new Rectangle(Position.X, Position.Y - currentImage.Height / 2, currentImage.Width, 5);
             }
         }
-        //Convert
-        private string ConvertIntToDirectString(int direct)
-        {
-            switch (direct)
-            {
-                case 0:
-                    return "Front";
-                case 1:
-                    return "Back";
-                case 2:
-                    return "Right";
-                case 3:
-                    return "Left";
-                default:
-                    return "Unknow";
-            }
-        }
-
-        //Public Variables
-        public Point GetCoordination() { return Position; }
-        public int GetDirectNum() { return directNum; }
-        public Rectangle GetHitBox()
-        {
-            if (!isZeroHp)
-            {
-                return new Rectangle(Position.X, Position.Y, currentImage.Width, currentImage.Height);
-            }
-            else
-            {
-                return new Rectangle(0, 0, 0, 0);
-            }
-        }
-        public bool IsMobDead() { return isDead; }
-        //Behaviours
-        private void AnimateCurrentImageFrame()
-        {
-            if (!isDead)
-            {
-                FrameDimension dimension = new FrameDimension(currentImage.FrameDimensionsList[0]);
-                totalFrame = currentImage.GetFrameCount(dimension);
-                ImageAnimator.Animate(currentImage, GameUI.Instance.FrameChangedUpdate);
-            }
-            else
-            {
-                ImageAnimator.StopAnimate(currentImage, GameUI.Instance.FrameChangedUpdate);
-            }
-        }
+        
         public virtual void MobMove()
         {
-            if (goDown && currentImage != mobImages["FrontWalk"])
+            if (goDown && currentImage != entityImages["FrontWalk"])
             {
                 SetMobMoveImage(0);
             }
-            if (goUp && currentImage != mobImages["BackWalk"])
+            if (goUp && currentImage != entityImages["BackWalk"])
             {
                 SetMobMoveImage(1);
             }
-            if (goLeft && currentImage != mobImages["LeftWalk"])
+            if (goLeft && currentImage != entityImages["LeftWalk"])
             {
                 SetMobMoveImage(3);
             }
-            if (goRight && currentImage != mobImages["RightWalk"])
+            if (goRight && currentImage != entityImages["RightWalk"])
             {
                 SetMobMoveImage(2);
             }
         }
         public virtual void MobAttack()
         {
-            if (isAttacking && currentImage != mobImages[ConvertIntToDirectString(directNum) + "Attack"])
+            if (isAttacking && currentImage != entityImages[ConvertIntToDirectString(directNum) + "Attack"])
                 SetMobAttackImage(directNum);
         }
         public void MobDead()
@@ -307,7 +258,7 @@ namespace _2DPixelShooterGame.GameScripts
             GameUI.Instance.gameCanvas.Paint -= Mob_Paint;
             GameUI.Instance.gameTimer.Elapsed -= Mob_Update;
             GameInit.Instance.gW.KeyDown -= Mob_KeyDown;
-            mobImages.Clear();
+            entityImages.Clear();
             currentImage.Dispose();
         }
         //Updating
@@ -315,7 +266,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             if (!isDead)
             {
-                if (!GameManager.P.IsPlayerDead())
+                if (!GameManager.P.IsDead())
                 {
                     ImageAnimator.UpdateFrames(currentImage);
                 }
@@ -323,7 +274,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         public virtual void UpdateMobCoordination()
         {
-            if (GameManager.P.IsPlayerDead())
+            if (GameManager.P.IsDead())
             {
                 return;
             }

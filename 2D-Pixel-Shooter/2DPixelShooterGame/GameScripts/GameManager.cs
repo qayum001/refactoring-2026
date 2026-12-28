@@ -104,7 +104,7 @@ namespace _2DPixelShooterGame.GameScripts
         }
         private void CreateMob()
         {
-            if (P.IsPlayerDead())
+            if (P.IsDead())
                 return;
             
             if (mobWave == null)

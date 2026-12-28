@@ -152,14 +152,14 @@ namespace _2DPixelShooterGame.GameScreenScripts
                                     item_Quantity_Label.Text = (int.Parse(item_Quantity_Label.Text) - 1).ToString();
                                     break;
                                 case "I04":
-                                    if (GameManager.P.GetHP() <= 90)
+                                    if (GameManager.P.GetHp() <= 90)
                                     {
                                         DatabaseController.Instance.UpdatePlayerHP(PID, 10);
                                         item_Quantity_Label.Text = (int.Parse(item_Quantity_Label.Text) - 1).ToString();
                                     }
                                     else
                                     {
-                                        DatabaseController.Instance.UpdatePlayerHP(PID, 100 - GameManager.P.GetHP());
+                                        DatabaseController.Instance.UpdatePlayerHP(PID, 100 - GameManager.P.GetHp());
                                         item_Quantity_Label.Text = (int.Parse(item_Quantity_Label.Text) - 1).ToString();
                                     }
                                     break;

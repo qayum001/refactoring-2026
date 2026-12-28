@@ -23,10 +23,6 @@ namespace _2DPixelShooterGame.GameScripts
         //flags
         private bool goPressed = false;
         
-        //Image
-        private Image currentImage;
-        private Dictionary<string, Image> playerImages = AssetsLoader.Instance.GOPlayer;
-
         private Dictionary<Keys, bool> checkKey = new Dictionary<Keys, bool>();
 
         //Weapon
@@ -81,31 +77,31 @@ namespace _2DPixelShooterGame.GameScripts
 
         private void SetPlayerIdleImage(int direct)
         {
-            this.currentImage = playerImages[ConvertIntToDirectString(direct) + "Idle"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Idle"];
             this.directNum = direct;
-            AnimatetCurrentImageFrame();
+            AnimateCurrentImageFrame();
         }
 
         private void SetPlayerMoveImage(int direct)
         {
-            this.currentImage = playerImages[ConvertIntToDirectString(direct) + "Walk"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Walk"];
             this.directNum = direct;
-            AnimatetCurrentImageFrame();
+            AnimateCurrentImageFrame();
         }
 
         private void SetPlayerAttackImage(int direct, string Weapon_Name)
         {
-            this.currentImage = playerImages[ConvertIntToDirectString(direct) + Weapon_Name];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + Weapon_Name];
             this.directNum = direct;
-            AnimatetCurrentImageFrame();
+            AnimateCurrentImageFrame();
             isAttacking = true;
         }
 
         private void SetPlayerDeadImage(int direct)
         {
-            this.currentImage = playerImages[ConvertIntToDirectString(direct) + "Death"];
+            this.currentImage = entityImages[ConvertIntToDirectString(direct) + "Death"];
             this.directNum = direct;
-            AnimatetCurrentImageFrame();
+            AnimateCurrentImageFrame();
         }
 
         private void SetMovementProperties(int direct, bool pressed)
@@ -143,7 +139,7 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Left)
             {
-                if (currentImage != playerImages["LeftWalk"])
+                if (currentImage != entityImages["LeftWalk"])
                 {
                     SetMovementProperties(3, pressed);
                     checkKey[temp] = true;
@@ -153,7 +149,7 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Right)
             {
-                if (currentImage != playerImages["RightWalk"])
+                if (currentImage != entityImages["RightWalk"])
                 {
                     SetMovementProperties(2, pressed);
                     checkKey[temp] = true;
@@ -163,7 +159,7 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Up)
             {
-                if (currentImage != playerImages["BackWalk"])
+                if (currentImage != entityImages["BackWalk"])
                 {
                     SetMovementProperties(1, pressed);
                     checkKey[temp] = true;
@@ -173,7 +169,7 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.Down)
             {
-                if (currentImage != playerImages["FrontWalk"])
+                if (currentImage != entityImages["FrontWalk"])
                 {
                     SetMovementProperties(0, pressed);
                     checkKey[temp] = true;
@@ -183,7 +179,7 @@ namespace _2DPixelShooterGame.GameScripts
 
             if (temp == Keys.A)
             {
-                if (currentImage != playerImages[ConvertIntToDirectString(directNum) + GetWeaponName()])
+                if (currentImage != entityImages[ConvertIntToDirectString(directNum) + GetWeaponName()])
                 {
                     SetPlayerAttackImage(directNum, GetWeaponName());
                     if (!GetWeaponName().Equals("Knife"))
@@ -274,7 +270,7 @@ namespace _2DPixelShooterGame.GameScripts
             {
                 isAttacking = false;
                 currentFrame = 0;
-                if (currentImage != playerImages[ConvertIntToDirectString(directNum) + "Idle"])
+                if (currentImage != entityImages[ConvertIntToDirectString(directNum) + "Idle"])
                 {
                     SetPlayerIdleImage(directNum);
                 }
@@ -328,26 +324,6 @@ namespace _2DPixelShooterGame.GameScripts
             return directNum;
         }
 
-        public Rectangle GetHitBox()
-        {
-            if (!isDead)
-            {
-                return new Rectangle(Position.X, Position.Y, currentImage.Width, currentImage.Height);
-            }
-
-            return new Rectangle(0, 0, 0, 0);
-        }
-
-        public Point GetCoordination()
-        {
-            return Position;
-        }
-
-        public int GetHP()
-        {
-            return hp;
-        }
-
         public int GetAmmo()
         {
             return Ammo;
@@ -356,11 +332,6 @@ namespace _2DPixelShooterGame.GameScripts
         public int GetGold()
         {
             return Gold;
-        }
-
-        public bool IsPlayerDead()
-        {
-            return isDead;
         }
 
         public string GetPlayerID()
@@ -393,38 +364,10 @@ namespace _2DPixelShooterGame.GameScripts
             return DatabaseController.Instance.GetWeaponDamage(Weapon_ID);
         }
 
-        //Convert
-        private string ConvertIntToDirectString(int direct)
-        {
-            switch (direct)
-            {
-                case 0:
-                    return "Front";
-                case 1:
-                    return "Back";
-                case 2:
-                    return "Right";
-                case 3:
-                    return "Left";
-                default:
-                    return "Unknow";
-            }
-        }
-
         //Behaviours
         public void GainTemporarySpeedBoost()
         {
             speed++;
-        }
-
-        private void AnimatetCurrentImageFrame()
-        {
-            if (!isDead)
-            {
-                FrameDimension dimension = new FrameDimension(currentImage.FrameDimensionsList[0]);
-                totalFrame = currentImage.GetFrameCount(dimension);
-                ImageAnimator.Animate(currentImage, GameUI.Instance.FrameChangedUpdate);
-            }
         }
 
         private void PlayerDead()

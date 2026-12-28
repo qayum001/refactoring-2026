@@ -24,7 +24,7 @@ namespace _2DPixelShooterGame.GameScripts
         {
             for (int i = mobs.Count - 1; i >= 0; i--)
             {
-                if (mobs[i].IsMobDead())
+                if (mobs[i].IsDead())
                 {
                     mobs[i].ClearData();
                     mobs.RemoveAt(i);
