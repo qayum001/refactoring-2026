@@ -45,7 +45,7 @@ namespace _2DPixelShooterGame.GameScripts
             var gamemode = SettingsScreen.Instance.GameMode;
             for (int i = 0; i < count; i++)
             {
-                mobs.Add(new NormalMob("Zombie", rdn.Next(0, 800), rdn.Next(100, 500), 20 + Stage, gamemode, gamemode, rdn.Next(10, 21)));
+                mobs.Add(new Mob("Zombie", rdn.Next(0, 800), rdn.Next(100, 500), 20 + Stage, gamemode, gamemode, rdn.Next(10, 21)));
             }
             if (Stage == GameManager.Instance.FinalStage)
             {

@@ -10,7 +10,7 @@ using System.Timers;
 
 namespace _2DPixelShooterGame.GameScripts
 {
-    public abstract class Mob : BaseEntity
+    public class Mob : BaseEntity
     {
         protected string Name;
         protected int Strength;
@@ -18,7 +18,7 @@ namespace _2DPixelShooterGame.GameScripts
         
         protected int goldBonus;
         
-        protected Mob(string name, int x, int y, int hp, int strength, int speed, int gold)
+        public Mob(string name, int x, int y, int hp, int strength, int speed, int gold)
         {
             this.Name = name;
             this.goldBonus = gold;
